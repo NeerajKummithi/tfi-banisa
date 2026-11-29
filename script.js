@@ -11,14 +11,12 @@ const movies = [
         "As the story continues, he describes how he tries to win the heart of a girl who is already close to him. The movie features Prabhas as Prabha and Kajal Aggarwal as Nandini."
     ]
 },
-    {
-    name: "Mirchi",
+   {
+    name: "Eega",
     hints: [
-        "A young man returns to India after spending time abroad. He meets a girl whose family has been caught in a long-running feud. He tries to bring peace between the two families instead of allowing their hatred to continue.",
-
-        "He visits a village where people from two rival families are always ready to fight. Instead of using violence, he wins their trust through his friendly nature and tries to change their attitude towards each other.",
-
-        "As the story unfolds, his connection to the rival families becomes clearer. The movie features Prabhas as Jai, Anushka Shetty as Vennela and Richa Gangopadhyay as Manasa."
+        "A young man falls in love with a girl and dreams of spending his life with her. But a wealthy and powerful businessman becomes jealous of their relationship and creates a terrible situation.",
+        "After an unexpected twist, the young man returns in a completely different form. Although everyone underestimates him, he finds clever ways to trouble the person responsible for his situation.",
+        "The hero takes revenge as a housefly and uses creative tricks to protect his love. Nani plays the lead role, alongside Samantha and Sudeep."
     ]
 },
     {
