@@ -177,14 +177,21 @@ function changePage(direction) {
 
 
 // OPEN A LEVEL
-
 function openLevel(index) {
 
     currentLevel = index;
 
+    showPage("game-page");
+
     loadLevel();
 
-    showPage("game-page");
+    // Automatically focus on the first letter
+    setTimeout(() => {
+        const firstInput = document.querySelector("#letter-boxes input");
+        if (firstInput) {
+            firstInput.focus();
+        }
+    }, 100);
 }
 
 
