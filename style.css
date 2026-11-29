@@ -492,3 +492,108 @@ footer {
         opacity: 0;
     }
 }
+
+/* HOW TO PLAY POPUP */
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.popup-box {
+    background: #191925;
+    border: 2px solid #ffbd39;
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    text-align: center;
+    animation: popupAppear 0.35s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes popupAppear {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.popup-box h2 {
+    color: #ffbd39;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.popup-subtitle {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.close-popup {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #252535;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.instruction span {
+    font-size: 23px;
+}
+
+.instruction p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.lets-play-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #ffbd39;
+    color: #151520;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.lets-play-btn:hover {
+    background: #ffd16e;
+}
