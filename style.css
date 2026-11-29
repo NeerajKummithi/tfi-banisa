@@ -593,7 +593,51 @@ footer {
     font-size: 16px;
     cursor: pointer;
 }
+.play-btn {
+    background: #ffbd39;
+    color: #151520;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
+.play-btn:hover {
+    background: #ffd16e;
+    transform: scale(1.05);
+}
+.popup-box {
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.popup-box::-webkit-scrollbar {
+    display: none;
+}
 .lets-play-btn:hover {
     background: #ffd16e;
+}
+@media (max-width: 600px) {
+    .popup-box {
+        padding: 22px 18px;
+        max-width: 95%;
+    }
+
+    .instruction {
+        padding: 9px;
+        margin-bottom: 7px;
+    }
+
+    .instruction p {
+        font-size: 12px;
+    }
+
+    .popup-box h2 {
+        font-size: 23px;
+    }
 }
