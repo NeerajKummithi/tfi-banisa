@@ -10,7 +10,58 @@ const movies = [
 
         "As the story continues, he describes how he tries to win the heart of a girl who is already close to him. The movie features Prabhas as Prabha and Kajal Aggarwal as Nandini."
     ]
-}
+},
+    {
+    name: "Mirchi",
+    hints: [
+        "A young man returns to India after spending time abroad. He meets a girl whose family has been caught in a long-running feud. He tries to bring peace between the two families instead of allowing their hatred to continue.",
+
+        "He visits a village where people from two rival families are always ready to fight. Instead of using violence, he wins their trust through his friendly nature and tries to change their attitude towards each other.",
+
+        "As the story unfolds, his connection to the rival families becomes clearer. The movie features Prabhas as Jai, Anushka Shetty as Vennela and Richa Gangopadhyay as Manasa."
+    ]
+},
+    {
+    name: "Okkadu",
+    hints: [
+        "A young man visits another city to participate in a sporting event. During his stay, he comes across a girl who is desperately trying to escape from a powerful man.",
+        "He decides to protect her and secretly takes her to his home. He hides her from the people searching for her, leading to several tense and funny situations.",
+        "The hero is a kabaddi player named Ajay, and the story features a famous chase involving a villain played by Prakash Raj."
+    ]
+},
+    {
+    name: "Race Gurram",
+    hints: [
+        "Two brothers have completely different personalities. One is serious and responsible, while the other enjoys life, jokes around and gets into trouble.",
+        "The fun-loving brother accidentally gets involved in a dangerous situation involving a powerful criminal. His brother, who works as a police officer, becomes part of the same conflict.",
+        "The hero is Lucky, who constantly irritates his serious brother Ram. Allu Arjun plays the lead role."
+    ]
+},
+ {
+    name: "Janatha Garage",
+    hints: [
+        "A young man who loves nature and environmental protection gets involved in an unexpected situation after meeting a group of people who help those facing injustice.",
+        "He enters a garage that is more than just a place where vehicles are repaired. The people there have a strong connection with helping ordinary people in trouble.",
+        "The story features a powerful garage owner played by Mohanlal and Jr NTR as Anand."
+    ]
+},
+  {
+    name: "Rangasthalam",
+    hints: [
+        "In a village, a powerful president controls almost everything, and the villagers are afraid to question him. A young man who has difficulty hearing in one ear lives a carefree life with his brother.",
+        "When his brother decides to challenge the village president, the young man gets pulled into the village's political conflicts. Their family faces unexpected consequences.",
+        "The hero Chitti Babu works as a tractor mechanic and is played by Ram Charan. Samantha plays Rama Lakshmi."
+    ]
+},
+  {
+    name: "Gabbar Singh",
+    hints: [
+        "A police officer is transferred to a place where a local troublemaker has created fear among the people. Instead of being intimidated, the officer decides to deal with him in his own entertaining style.",
+        "The officer frequently makes fun of criminals and uses unusual methods to handle situations. His attitude and funny conversations become a major part of the story.",
+        "The hero adopts the name Gabbar Singh and challenges a powerful local politician played by Abhimanyu Singh."
+    ]
+}  
+    
 ];
 
 let currentLevel = 0;
