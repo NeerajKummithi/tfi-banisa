@@ -121,6 +121,22 @@ const movies = [
         "His father has a special connection to the politician.",
         "Ajay is the police officer's name."
     ]
+},
+    {
+    name: "Ala Vaikunthapurramuloo",
+    hints: [
+        "A young man discovers that his life may have been shaped by a secret from the day he was born.",
+        "Two babies were switched at birth, leading to two very different families.",
+        "The story features Bantu, Valmiki and a wealthy family."
+    ]
+},
+{
+    name: "Dookudu",
+    hints: [
+        "A determined police officer takes on a dangerous mission while trying to protect someone close to him.",
+        "He uses a clever plan involving a fake situation to fulfil his father's wish.",
+        "Mahesh Babu plays a police officer named Ajay."
+    ]
 }
 
 ];
