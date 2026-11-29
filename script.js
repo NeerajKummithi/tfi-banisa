@@ -113,6 +113,14 @@ const movies = [
         "He visits a village where two families have been fighting for generations.",
         "His connection to the village and its past reveals a surprising truth."
     ]
+},
+    {
+    name: "Dookudu",
+    hints: [
+        "A police officer goes undercover to get close to a powerful politician.",
+        "His father has a special connection to the politician.",
+        "Ajay is the police officer's name."
+    ]
 }
 
 ];
@@ -147,17 +155,6 @@ function showLevels() {
     showPage("levels-page");
 }
 
-
-// HOME PROGRESS
-
-// function updateHomeProgress() {
-
-//     const completed = Object.values(progress)
-//         .filter(item => item.completed).length;
-
-//     document.getElementById("home-progress").textContent =
-//         `${completed} / ${movies.length} Levels Completed`;
-// }
 
 
 // LEVEL SELECTION
