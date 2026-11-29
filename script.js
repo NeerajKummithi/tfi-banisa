@@ -2,143 +2,15 @@ let currentPage = 0;
 const levelsPerPage = 12;
 const movies = [
     {
-        name: "Baahubali",
-        hints: [
-            "A young man grows up near a massive waterfall and dreams of exploring the world beyond it.",
-            "He falls in love with a warrior woman named Avanthika.",
-            "He discovers his connection to Mahishmati and its imprisoned queen."
-        ]
-    },
-    {
-        name: "Magadheera",
-        hints: [
-            "A young man experiences strange memories connected to a past life.",
-            "A princess and a warrior fall in love hundreds of years ago.",
-            "The story moves between the present and a battle from 400 years earlier."
-        ]
-    },
-    {
-        name: "Pokiri",
-        hints: [
-            "A fearless young man gets involved in the dangerous world of gangsters.",
-            "He works with a powerful gang leader but has a hidden identity.",
-            "The character Pandu is involved in a major revelation about his real mission."
-        ]
-    },
-    {
-        name: "Athadu",
-        hints: [
-            "A professional killer gets caught in an unexpected situation after a political assassination attempt.",
-            "He takes another person's identity and enters an unfamiliar family.",
-            "A young woman named Poori becomes connected to his new life."
-        ]
-    },
-    {
-        name: "Eega",
-        hints: [
-            "A man falls in love with a woman who is also loved by a wealthy businessman.",
-            "His life takes an unexpected turn because of a murder.",
-            "He returns in an unusual form and seeks revenge."
-        ]
-    },
-    {
-        name: "Jersey",
-        hints: [
-            "A former cricketer struggles to restart his career.",
-            "His young son wishes to receive a cricket jersey from him.",
-            "He returns to the cricket field despite being considered too old."
-        ]
-    },
-    {
-        name: "Rangasthalam",
-        hints: [
-            "The story takes place in a village during the 1980s.",
-            "The protagonist has a hearing impairment.",
-            "He and his brother challenge a powerful village president."
-        ]
-    },
-    {
-        name: "Maharshi",
-        hints: [
-            "A successful businessman returns to India after achieving success abroad.",
-            "His college friendship plays an important role in changing his priorities.",
-            "He stands with farmers and fights for their rights."
-        ]
-    },
-    {
-        name: "Srimanthudu",
-        hints: [
-            "A wealthy young man feels that his life lacks a meaningful purpose.",
-            "He decides to adopt a village and improve the lives of its people.",
-            "He faces a powerful local opponent who exploits the villagers."
-        ]
-    }
-    ,
-{
-    name: "RRR",
+    name: "Darling",
     hints: [
-        "Two strangers become close friends.",
-        "One is searching for a kidnapped girl.",
-        "Ram and Bheem are the central characters."
-    ]
-},
-{
-    name: "Salaar",
-    hints: [
-        "Two childhood friends make a powerful promise.",
-        "The story takes place in the fictional kingdom of Khansaar.",
-        "Deva and Varadha are the main characters."
-    ]
-},
-{
-    name: "Pushpa",
-    hints: [
-        "A man rises through the world of red sandalwood smuggling.",
-        "His journey begins as a labourer.",
-        "Pushpa Raj becomes a powerful name."
-    ]
-},
-{
-    name: "Gabbar Singh",
-    hints: [
-        "A fearless police officer arrives in a village where a powerful criminal controls everything.",
-        "He uses his unique attitude and methods to challenge the criminal's gang.",
-        "Venkataratnam Naidu becomes known as Gabbar Singh."
-    ]
-},
-{
-    name: "Mirchi",
-    hints: [
-        "A young man believes in solving problems through love and peace rather than violence.",
-        "He visits a village where two families have been fighting for generations.",
-        "His connection to the village and its past reveals a surprising truth."
-    ]
-},
-    {
-    name: "Dookudu",
-    hints: [
-        "A police officer goes undercover to get close to a powerful politician.",
-        "His father has a special connection to the politician.",
-        "Ajay is the police officer's name."
-    ]
-},
-    {
-    name: "Ala Vaikunthapurramuloo",
-    hints: [
-        "A young man discovers that his life may have been shaped by a secret from the day he was born.",
-        "Two babies were switched at birth, leading to two very different families.",
-        "The story features Bantu, Valmiki and a wealthy family."
-    ]
-},
-{
-    name: "Dookudu",
-    hints: [
-        "A determined police officer takes on a dangerous mission while trying to protect someone close to him.",
-        "He uses a clever plan involving a fake situation to fulfil his father's wish.",
-        "Mahesh Babu plays a police officer named Ajay."
+        "A young man attends a reunion party where he unexpectedly comes face to face with a girl from his childhood. Seeing her again brings back memories and feelings he has carried for years.",
+
+        "When the girl's father asks him to tell a story about how he met her, he begins narrating an imaginary romantic adventure set during a trip to Switzerland. The story includes funny moments, friendship and unexpected situations.",
+
+        "As the story continues, he describes how he tries to win the heart of a girl who is already close to him. The movie features Prabhas as Prabha and Kajal Aggarwal as Nandini."
     ]
 }
-
 ];
 
 let currentLevel = 0;
