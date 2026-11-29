@@ -586,12 +586,16 @@ footer {
     padding: 14px;
     margin-top: 15px;
     background: #ffbd39;
-    color: #ffbd39;
+    color: #151520;
     border: none;
     border-radius: 10px;
     font-weight: bold;
     font-size: 16px;
     cursor: pointer;
+}
+
+.lets-play-btn:hover {
+    background: #ffd16e;
 }
 .play-btn {
     background: #ffbd39;
@@ -640,4 +644,46 @@ footer {
     .popup-box h2 {
         font-size: 23px;
     }
+}
+.play-btn {
+    display: inline-block;
+    background-color: #ffbd39;
+    color: #151520;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.play-btn:hover {
+    background-color: #ffd16e;
+    transform: scale(1.05);
+}
+
+.popup-box {
+    background: #191925;
+    border: 2px solid #ffbd39;
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    text-align: center;
+    animation: popupAppear 0.35s ease;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.popup-box::-webkit-scrollbar {
+    display: none;
 }
