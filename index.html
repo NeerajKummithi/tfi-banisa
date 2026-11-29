@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFI BANISA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HOME PAGE -->
+    <section id="home-page" class="page active">
+        <header>
+            <h1>🎬 TFI BANISA</h1>
+        </header>
+
+        <div class="home-content">
+            <h2>GUESS THE MOVIE</h2>
+            <p>How well do you know Telugu cinema?</p>
+
+            <button class="main-btn" onclick="showLevels()">
+                PLAY NOW 
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- LEVELS PAGE -->
+    
+<!-- LEVELS PAGE -->
+<section id="levels-page" class="page">
+
+    <header>
+        <h1>🎬 TFI BANISA</h1>
+        <p>Choose Your Level</p>
+    </header>
+
+    <div class="levels-container">
+
+        <div class="level-heading">
+            <button class="back-btn" onclick="showHome()">← HOME</button>
+            <h2>SELECT LEVEL</h2>
+            <span id="level-progress">0 / 14 COMPLETED</span>
+        </div>
+
+        <!-- JavaScript generates level cards here -->
+        <div id="levels-grid" class="levels-grid"></div>
+
+        <!-- Pagination must be OUTSIDE levels-grid -->
+        <div class="pagination">
+
+            <button id="prev-page" onclick="changePage(-1)">
+                ←
+            </button>
+
+            <span id="page-number">Page 1</span>
+
+            <button id="next-page" onclick="changePage(1)">
+                 →
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- GAME PAGE -->
+    <section id="game-page" class="page">
+
+        <header class="game-header">
+            <h1>🎬 TFI BANISA</h1>
+            <p>Guess the Telugu Movie</p>
+        </header>
+
+        <main class="game-container">
+
+            <div class="top-bar">
+                <button class="back-btn" onclick="showLevels()">
+                    ← LEVELS
+                </button>
+
+                <span id="game-level">LEVEL 1</span>
+            </div>
+
+            <div class="movie-section">
+
+                <h2>GUESS THE MOVIE</h2>
+
+                <p id="letter-count"></p>
+
+                <!-- LETTER INPUT BOXES -->
+                <div id="letter-boxes"></div>
+
+                <p id="feedback"></p>
+
+            </div>
+
+
+            <!-- HINTS -->
+            <div class="hints">
+
+                <div class="hint" id="hint-card-1">
+                    <span>HINT 1</span>
+                    <p id="hint1"></p>
+                </div>
+
+                <div class="hint" id="hint-card-2">
+                    <span>HINT 2</span>
+                    <p id="hint2"></p>
+                </div>
+
+                <div class="hint" id="hint-card-3">
+                    <span>HINT 3</span>
+                    <p id="hint3"></p>
+                </div>
+
+            </div>
+
+
+            <!-- HINT AND REVEAL ANSWER -->
+            <div class="game-actions">
+
+                <button id="hint-btn" onclick="revealNextHint()">
+                    💡 HINT
+                </button>
+
+                <button id="reveal-btn" onclick="revealAnswer()">
+                    REVEAL ANSWER
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div id="result-section" class="result-section">
+
+                <h2 id="result-title"></h2>
+
+                <p id="result-answer"></p>
+
+                <div id="earned-stars"></div>
+
+            </div>
+
+
+            <!-- NEXT LEVEL -->
+            <button id="next-level-btn" onclick="nextLevel()">
+                NEXT LEVEL →
+            </button>
+
+        </main>
+    </section>
+
+
+    <footer>
+        Made for Telugu Cinema Lovers ❤️
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
