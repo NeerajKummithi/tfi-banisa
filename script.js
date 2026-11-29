@@ -528,3 +528,16 @@ document.addEventListener("keydown", function(event) {
         nextLevel();
     }
 });
+
+function openHowToPlay() {
+    document.getElementById("how-to-play").style.display = "flex";
+}
+
+function closeHowToPlay() {
+    document.getElementById("how-to-play").style.display = "none";
+}
+
+function startPlaying() {
+    document.getElementById("how-to-play").style.display = "none";
+    showLevels();
+}
