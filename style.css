@@ -7,7 +7,13 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #10101c;
+    background:
+        linear-gradient(
+            rgba(10, 8, 15, 0.45),
+            rgba(10, 8, 15, 0.65)
+        ),
+        url("background.png") center center / cover fixed no-repeat;
+
     color: white;
     min-height: 100vh;
     padding: 20px;
@@ -650,5 +656,26 @@ footer {
 
     .popup-box h2 {
         font-size: 23px;
+    }
+}
+
+/* Move homepage content downward */
+#home-page header {
+    margin-top: 150px;
+    margin-bottom: 15px;
+}
+
+#home-page .home-content {
+    margin-top: 45px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    #home-page header {
+        margin-top: 100px;
+    }
+
+    #home-page .home-content {
+        margin-top: 35px;
     }
 }
