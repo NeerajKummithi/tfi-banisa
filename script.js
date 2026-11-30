@@ -608,7 +608,18 @@ function closeHowToPlay() {
     document.getElementById("how-to-play").style.display = "none";
 }
 
-function startPlaying() {
+async function startPlaying() {
     document.getElementById("how-to-play").style.display = "none";
-    showLevels();
+
+    try {
+        await loadMovies();
+
+        currentPage = 0;
+        renderLevels();
+        showPage("levels-page");
+
+    } catch (error) {
+        console.error("Error loading movies:", error);
+        alert("Could not load movies. Please check your Google Sheet.");
+    }
 }
