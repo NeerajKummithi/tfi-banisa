@@ -609,17 +609,26 @@ function closeHowToPlay() {
 }
 
 async function startPlaying() {
-    document.getElementById("how-to-play").style.display = "none";
+    const popup = document.getElementById("how-to-play");
+    const playButton = document.querySelector(".lets-play-btn");
+
+    playButton.disabled = true;
+    playButton.textContent = "LOADING...";
 
     try {
         await loadMovies();
 
         currentPage = 0;
         renderLevels();
+
+        popup.style.display = "none";
         showPage("levels-page");
 
     } catch (error) {
-        console.error("Error loading movies:", error);
-        alert("Could not load movies. Please check your Google Sheet.");
+        console.error(error);
+        alert("Could not load movies. Please try again.");
+    } finally {
+        playButton.disabled = false;
+        playButton.textContent = "LET'S PLAY 🚀";
     }
 }
