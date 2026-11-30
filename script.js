@@ -1,6 +1,7 @@
 let currentPage = 0;
 const levelsPerPage = 12;
 
+let moviesLoadPromise = null;
 let movies = [];
 let moviesLoaded = false;
 
@@ -51,68 +52,87 @@ function parseCSV(text) {
 }
 
 // Fetch movies from Google Sheets
+
 async function loadMovies() {
     if (moviesLoaded) return;
 
-    const response = await fetch(csvUrl, {
-        cache: "no-store"
-    });
-
-    if (!response.ok) {
-        throw new Error("Could not load Google Sheets data.");
+    // Reuse an existing request instead of fetching again
+    if (moviesLoadPromise) {
+        return moviesLoadPromise;
     }
 
-    const csvText = await response.text();
-    const rows = parseCSV(csvText);
+    moviesLoadPromise = (async () => {
+        const response = await fetch(csvUrl, {
+            cache: "no-store"
+        });
 
-    const headers = rows[0].map(header =>
-        header.replace(/^\uFEFF/, "").trim().toLowerCase()
-    );
+        if (!response.ok) {
+            throw new Error("Could not load Google Sheets data.");
+        }
 
-    const getColumn = name => headers.indexOf(name.toLowerCase());
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
 
-    const nameCol = getColumn("Movie Name");
-    const answersCol = getColumn("Accepted Answers");
-    const hint1Col = getColumn("Hint 1");
-    const hint2Col = getColumn("Hint 2");
-    const hint3Col = getColumn("Hint 3");
+        const headers = rows[0].map(header =>
+            header.replace(/^\uFEFF/, "").trim().toLowerCase()
+        );
 
-    if ([nameCol, hint1Col, hint2Col, hint3Col].includes(-1)) {
-        throw new Error("Check your Google Sheet column headings.");
-    }
+        const getColumn = name => headers.indexOf(name.toLowerCase());
 
-    movies = rows.slice(1).map(row => {
-        const name = row[nameCol]?.trim();
+        const nameCol = getColumn("Movie Name");
+        const answersCol = getColumn("Accepted Answers");
+        const hint1Col = getColumn("Hint 1");
+        const hint2Col = getColumn("Hint 2");
+        const hint3Col = getColumn("Hint 3");
 
-        return {
-            name,
-            acceptedAnswers: [
+        if ([nameCol, hint1Col, hint2Col, hint3Col].includes(-1)) {
+            throw new Error("Check your Google Sheet column headings.");
+        }
+
+        movies = rows.slice(1).map(row => {
+            const name = row[nameCol]?.trim();
+
+            return {
                 name,
-                ...(answersCol >= 0
-                    ? (row[answersCol] || "")
-                        .split("|")
-                        .map(answer => answer.trim())
-                        .filter(Boolean)
-                    : [])
-            ],
-            hints: [
-                row[hint1Col] || "",
-                row[hint2Col] || "",
-                row[hint3Col] || ""
-            ]
-        };
-    }).filter(movie =>
-        movie.name && movie.hints.every(hint => hint.trim())
-    );
+                acceptedAnswers: [
+                    name,
+                    ...(answersCol >= 0
+                        ? (row[answersCol] || "")
+                            .split("|")
+                            .map(answer => answer.trim())
+                            .filter(Boolean)
+                        : [])
+                ],
+                hints: [
+                    row[hint1Col] || "",
+                    row[hint2Col] || "",
+                    row[hint3Col] || ""
+                ]
+            };
+        }).filter(movie =>
+            movie.name && movie.hints.every(hint => hint.trim())
+        );
 
-    if (movies.length === 0) {
-        throw new Error("No valid movies found in your spreadsheet.");
+        if (movies.length === 0) {
+            throw new Error("No valid movies found in your spreadsheet.");
+        }
+
+        moviesLoaded = true;
+    })();
+
+    try {
+        await moviesLoadPromise;
+    } catch (error) {
+        moviesLoadPromise = null;
+        throw error;
     }
-
-    moviesLoaded = true;
 }
 
 
+// Preload movies as soon as the website opens
+loadMovies().catch(error => {
+    console.warn("Movie preloading failed:", error);
+});
 let currentLevel = 0;
 let hintsRevealed = 0;
 let answered = false;
