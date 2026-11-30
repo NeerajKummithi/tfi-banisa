@@ -1,66 +1,117 @@
 let currentPage = 0;
 const levelsPerPage = 12;
-const movies = [
-    {
-    name: "Darling",
-    hints: [
-        "A young man attends a reunion party where he unexpectedly comes face to face with a girl from his childhood. Seeing her again brings back memories and feelings he has carried for years.",
 
-        "When the girl's father asks him to tell a story about how he met her, he begins narrating an imaginary romantic adventure set during a trip to Switzerland. The story includes funny moments, friendship and unexpected situations.",
+let movies = [];
+let moviesLoaded = false;
 
-        "As the story continues, he describes how he tries to win the heart of a girl who is already close to him. The movie features Prabhas as Prabha and Kajal Aggarwal as Nandini."
-    ]
-},
-   {
-    name: "Eega",
-    hints: [
-        "A young man falls in love with a girl and dreams of spending his life with her. But a wealthy and powerful businessman becomes jealous of their relationship and creates a terrible situation.",
-        "After an unexpected twist, the young man returns in a completely different form. Although everyone underestimates him, he finds clever ways to trouble the person responsible for his situation.",
-        "The hero takes revenge as a housefly and uses creative tricks to protect his love. Nani plays the lead role, alongside Samantha and Sudeep."
-    ]
-},
-    {
-    name: "Okkadu",
-    hints: [
-        "A young man visits another city to participate in a sporting event. During his stay, he comes across a girl who is desperately trying to escape from a powerful man.",
-        "He decides to protect her and secretly takes her to his home. He hides her from the people searching for her, leading to several tense and funny situations.",
-        "The hero is a kabaddi player named Ajay, and the story features a famous chase involving a villain played by Prakash Raj."
-    ]
-},
-    {
-    name: "Race Gurram",
-    hints: [
-        "Two brothers have completely different personalities. One is serious and responsible, while the other enjoys life, jokes around and gets into trouble.",
-        "The fun-loving brother accidentally gets involved in a dangerous situation involving a powerful criminal. His brother, who works as a police officer, becomes part of the same conflict.",
-        "The hero is Lucky, who constantly irritates his serious brother Ram. Allu Arjun plays the lead role."
-    ]
-},
- {
-    name: "Janatha Garage",
-    hints: [
-        "A young man who loves nature and environmental protection gets involved in an unexpected situation after meeting a group of people who help those facing injustice.",
-        "He enters a garage that is more than just a place where vehicles are repaired. The people there have a strong connection with helping ordinary people in trouble.",
-        "The story features a powerful garage owner played by Mohanlal and Jr NTR as Anand."
-    ]
-},
-  {
-    name: "Rangasthalam",
-    hints: [
-        "In a village, a powerful president controls almost everything, and the villagers are afraid to question him. A young man who has difficulty hearing in one ear lives a carefree life with his brother.",
-        "When his brother decides to challenge the village president, the young man gets pulled into the village's political conflicts. Their family faces unexpected consequences.",
-        "The hero Chitti Babu works as a tractor mechanic and is played by Ram Charan. Samantha plays Rama Lakshmi."
-    ]
-},
-  {
-    name: "Gabbar Singh",
-    hints: [
-        "A police officer is transferred to a place where a local troublemaker has created fear among the people. Instead of being intimidated, the officer decides to deal with him in his own entertaining style.",
-        "The officer frequently makes fun of criminals and uses unusual methods to handle situations. His attitude and funny conversations become a major part of the story.",
-        "The hero adopts the name Gabbar Singh and challenges a powerful local politician played by Abhimanyu Singh."
-    ]
-}  
-    
-];
+const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSG-_H6iKN8eGobFmB6lbofqLnBTLDgs6V7S3pyy-y35Fa6PDpgcNBF-E0pc72r7e67LnZLtQFdFPlY/pub?output=csv";
+
+// Convert CSV text into rows, handling commas and quoted text
+function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && insideQuotes && next === '"') {
+            value += '"';
+            i++;
+        } else if (char === '"') {
+            insideQuotes = !insideQuotes;
+        } else if (char === "," && !insideQuotes) {
+            row.push(value.trim());
+            value = "";
+        } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+            if (char === "\r" && next === "\n") i++;
+
+            row.push(value.trim());
+
+            if (row.some(cell => cell !== "")) {
+                rows.push(row);
+            }
+
+            row = [];
+            value = "";
+        } else {
+            value += char;
+        }
+    }
+
+    row.push(value.trim());
+
+    if (row.some(cell => cell !== "")) {
+        rows.push(row);
+    }
+
+    return rows;
+}
+
+// Fetch movies from Google Sheets
+async function loadMovies() {
+    if (moviesLoaded) return;
+
+    const response = await fetch(csvUrl, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Could not load Google Sheets data.");
+    }
+
+    const csvText = await response.text();
+    const rows = parseCSV(csvText);
+
+    const headers = rows[0].map(header =>
+        header.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
+
+    const getColumn = name => headers.indexOf(name.toLowerCase());
+
+    const nameCol = getColumn("Movie Name");
+    const answersCol = getColumn("Accepted Answers");
+    const hint1Col = getColumn("Hint 1");
+    const hint2Col = getColumn("Hint 2");
+    const hint3Col = getColumn("Hint 3");
+
+    if ([nameCol, hint1Col, hint2Col, hint3Col].includes(-1)) {
+        throw new Error("Check your Google Sheet column headings.");
+    }
+
+    movies = rows.slice(1).map(row => {
+        const name = row[nameCol]?.trim();
+
+        return {
+            name,
+            acceptedAnswers: [
+                name,
+                ...(answersCol >= 0
+                    ? (row[answersCol] || "")
+                        .split("|")
+                        .map(answer => answer.trim())
+                        .filter(Boolean)
+                    : [])
+            ],
+            hints: [
+                row[hint1Col] || "",
+                row[hint2Col] || "",
+                row[hint3Col] || ""
+            ]
+        };
+    }).filter(movie =>
+        movie.name && movie.hints.every(hint => hint.trim())
+    );
+
+    if (movies.length === 0) {
+        throw new Error("No valid movies found in your spreadsheet.");
+    }
+
+    moviesLoaded = true;
+}
+
 
 let currentLevel = 0;
 let hintsRevealed = 0;
@@ -87,9 +138,21 @@ function showHome() {
     showPage("home-page");
 }
 
-function showLevels() {
-    renderLevels();
-    showPage("levels-page");
+async function showLevels() {
+    try {
+        await loadMovies();
+
+        // Keep the current page within the available pages
+        const totalPages = Math.ceil(movies.length / levelsPerPage);
+        currentPage = Math.min(currentPage, totalPages - 1);
+
+        renderLevels();
+        showPage("levels-page");
+
+    } catch (error) {
+        console.error("Movie loading error:", error);
+        alert("Unable to load movies. Please check your internet connection and Google Sheet.");
+    }
 }
 
 
@@ -347,11 +410,11 @@ function checkCompletedWord() {
 
     if (userAnswer.length !== inputs.length) return;
 
-    const correctAnswer = movies[currentLevel].name
-        .replace(/\s/g, "")
-        .toLowerCase();
+    const acceptedAnswers = movies[currentLevel].acceptedAnswers.map(
+    answer => answer.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()
+);
 
-    if (userAnswer === correctAnswer) {
+if (acceptedAnswers.includes(userAnswer)) {
 
         // Star calculation
         let stars = 3 - Math.max(0, hintsRevealed - 1);
