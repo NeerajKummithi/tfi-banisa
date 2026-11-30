@@ -503,6 +503,7 @@ function revealAnswer() {
     if (answered) return;
 
     answered = true;
+    gameFinished = true;
 
     document.getElementById("feedback").textContent =
         "ANSWER REVEALED!";
