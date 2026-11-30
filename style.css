@@ -679,3 +679,462 @@ footer {
         margin-top: 35px;
     }
 }
+
+/* =================================
+   CINEMATIC LEVELS PAGE
+================================= */
+
+#levels-page {
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+#levels-page header {
+    margin-top: 45px;
+    margin-bottom: 30px;
+}
+
+#levels-page header h1 {
+    color: #ffca45;
+    text-shadow: 0 0 15px #ff9d00, 2px 3px 5px black;
+}
+
+#levels-page header p {
+    color: #ffe2a1;
+    letter-spacing: 2px;
+}
+
+/* Main glass container */
+.levels-container {
+    max-width: 850px;
+    background: rgba(12, 9, 17, 0.82);
+    backdrop-filter: blur(9px);
+    border: 1px solid rgba(255, 190, 55, 0.65);
+    box-shadow: 0 0 30px rgba(255, 166, 0, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+/* Heading */
+.level-heading h2 {
+    color: #ffca45;
+    letter-spacing: 2px;
+}
+
+.level-heading span {
+    color: #ffe0a0;
+}
+
+/* Level cards */
+.levels-grid {
+    gap: 18px;
+}
+
+.level-card {
+    background: linear-gradient(
+        145deg,
+        rgba(64, 43, 25, 0.95),
+        rgba(27, 19, 18, 0.95)
+    );
+
+    border: 1px solid #a8782c;
+    border-radius: 14px;
+    padding: 23px 8px;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+    transition: all 0.25s ease;
+}
+
+.level-card h3 {
+    color: #ffca45;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(255, 180, 30, 0.5);
+}
+
+.level-card .stars {
+    color: #ffd45c;
+    font-size: 16px;
+}
+
+.level-card small {
+    color: #f5dfb7;
+    letter-spacing: 1px;
+}
+
+/* Hover */
+.level-card:not(.locked):hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: #ffe17a;
+    box-shadow: 0 0 20px rgba(255, 190, 50, 0.45);
+}
+
+/* Completed levels */
+.level-card.completed {
+    background: linear-gradient(
+        145deg,
+        #654514,
+        #30200e
+    );
+    border: 2px solid #ffca45;
+    box-shadow: 0 0 15px rgba(255, 190, 50, 0.25);
+}
+
+/* Locked levels */
+.level-card.locked {
+    background: rgba(25, 22, 25, 0.9);
+    border: 1px solid #51483d;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.level-card.locked h3 {
+    color: #aaa;
+    text-shadow: none;
+}
+
+.level-card.locked small {
+    color: #aaa;
+}
+
+/* Back button */
+#levels-page .back-btn {
+    background: linear-gradient(135deg, #a66b19, #70420d);
+    color: white;
+    border: 1px solid #e4ad46;
+}
+
+/* Pagination */
+#levels-page .pagination button {
+    color: #ffca45;
+    text-shadow: 0 0 8px #ff9d00;
+}
+
+#levels-page .pagination button:hover:not(:disabled) {
+    color: white;
+    transform: scale(1.15);
+}
+
+#levels-page #page-number {
+    color: #ffe2a1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #levels-page header {
+        margin-top: 30px;
+    }
+
+    .levels-container {
+        padding: 16px;
+    }
+
+    .levels-grid {
+        gap: 10px;
+    }
+
+    .level-card {
+        padding: 18px 5px;
+    }
+}
+
+
+/* ===== HOMEPAGE GLOW EFFECTS ===== */
+
+/* Homepage title glow */
+#home-page header h1 {
+    color: #ffcf55;
+    text-shadow:
+        0 0 5px #ffcc55,
+        0 0 12px #ff9900,
+        0 0 25px #ff8800,
+        0 0 45px rgba(255, 140, 0, 0.8);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+/* Homepage content panel */
+#home-page .home-content {
+    border: 1px solid rgba(255, 195, 70, 0.8);
+    box-shadow:
+        0 0 10px rgba(255, 190, 50, 0.4),
+        0 0 25px rgba(255, 150, 0, 0.3),
+        inset 0 0 18px rgba(255, 180, 40, 0.12);
+    animation: panelGlow 3s ease-in-out infinite alternate;
+}
+
+/* Homepage headings */
+#home-page .home-content h2 {
+    color: #ffdc83;
+    text-shadow:
+        0 0 8px #ffb52e,
+        0 0 18px rgba(255, 140, 0, 0.8);
+}
+
+#home-page .home-content p {
+    text-shadow: 0 0 8px rgba(255, 190, 70, 0.6);
+}
+
+/* Play button glow */
+#home-page .play-btn {
+    box-shadow:
+        0 0 10px #ffb52e,
+        0 0 22px rgba(255, 150, 0, 0.7);
+    transition: all 0.3s ease;
+}
+
+#home-page .play-btn:hover {
+    transform: scale(1.06);
+    box-shadow:
+        0 0 15px #ffd45c,
+        0 0 35px #ff9900,
+        0 0 55px rgba(255, 130, 0, 0.8);
+}
+
+/* ===== HOW TO PLAY POPUP GLOW ===== */
+
+.popup-overlay {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.popup-box {
+    border: 1px solid #ffca45;
+    box-shadow:
+        0 0 12px rgba(255, 190, 50, 0.7),
+        0 0 30px rgba(255, 145, 0, 0.5),
+        0 0 55px rgba(255, 120, 0, 0.3),
+        inset 0 0 20px rgba(255, 180, 40, 0.12);
+    animation: popupGlow 2.5s ease-in-out infinite alternate;
+}
+
+.popup-box h2 {
+    color: #ffcf55;
+    text-shadow:
+        0 0 8px #ffb52e,
+        0 0 20px #ff8800;
+}
+
+.popup-box p,
+.popup-box li {
+    text-shadow: 0 0 5px rgba(255, 190, 70, 0.3);
+}
+
+/* Let's Play button glow */
+.popup-box .lets-play-btn {
+    box-shadow:
+        0 0 10px #ffb52e,
+        0 0 25px rgba(255, 145, 0, 0.7);
+    transition: all 0.3s ease;
+}
+
+.popup-box .lets-play-btn:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 15px #ffdf75,
+        0 0 35px #ff9900;
+}
+
+/* ===== GLOW ANIMATIONS ===== */
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 5px #ffcc55, 0 0 15px #ff9900;
+    }
+    to {
+        text-shadow: 0 0 12px #ffe08a, 0 0 30px #ff8800, 0 0 45px #ff6600;
+    }
+}
+
+@keyframes panelGlow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 190, 50, 0.3);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 190, 50, 0.65),
+                    0 0 40px rgba(255, 130, 0, 0.25);
+    }
+}
+
+@keyframes popupGlow {
+    from {
+        box-shadow: 0 0 12px rgba(255, 190, 50, 0.4);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 190, 50, 0.8),
+                    0 0 45px rgba(255, 130, 0, 0.4);
+    }
+}
+
+/* ===== GAME PAGE CINEMATIC GLOW ===== */
+
+/* Game page heading */
+#game-page h1,
+#game-page h2 {
+    color: #ffcf55;
+    text-shadow:
+        0 0 8px #ffb52e,
+        0 0 20px #ff8800,
+        0 0 35px rgba(255, 130, 0, 0.6);
+}
+
+/* Main game container */
+#game-page .game-container {
+    border: 1px solid rgba(255, 195, 70, 0.7);
+    box-shadow:
+        0 0 12px rgba(255, 190, 50, 0.35),
+        0 0 28px rgba(255, 145, 0, 0.2),
+        inset 0 0 18px rgba(255, 180, 40, 0.08);
+}
+
+/* Hint cards */
+#game-page .hint,
+#game-page .hint-box {
+    border: 1px solid rgba(255, 190, 60, 0.55);
+    box-shadow: 0 0 12px rgba(255, 160, 20, 0.2);
+    transition: all 0.3s ease;
+}
+
+#game-page .hint:hover,
+#game-page .hint-box:hover {
+    box-shadow: 0 0 18px rgba(255, 180, 40, 0.5);
+}
+
+/* Letter input boxes */
+#game-page #letter-boxes input {
+    background: rgba(30, 22, 15, 0.9);
+    color: #ffdc83;
+    border: 1px solid #c58b32;
+    box-shadow: 0 0 8px rgba(255, 170, 30, 0.25);
+    transition: all 0.2s ease;
+}
+
+#game-page #letter-boxes input:focus {
+    border-color: #ffdc83;
+    box-shadow:
+        0 0 10px #ffb52e,
+        0 0 20px rgba(255, 145, 0, 0.6);
+    outline: none;
+}
+
+/* Game buttons */
+#game-page button {
+    transition: all 0.25s ease;
+}
+
+#game-page button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 12px rgba(255, 190, 50, 0.6),
+        0 0 24px rgba(255, 130, 0, 0.35);
+}
+
+/* Correct answer result */
+#game-page #result,
+#game-page .result {
+    text-shadow: 0 0 10px rgba(255, 210, 80, 0.7);
+}
+
+/* Back button */
+#game-page .back-btn {
+    box-shadow: 0 0 8px rgba(255, 160, 20, 0.3);
+}
+
+/* Smooth glow for the game area */
+#game-page .game-container {
+    animation: gamePanelGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes gamePanelGlow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 170, 30, 0.25);
+    }
+    to {
+        box-shadow:
+            0 0 22px rgba(255, 190, 50, 0.55),
+            0 0 38px rgba(255, 130, 0, 0.2);
+    }
+}
+
+/* ===== CORRECT ANSWER CELEBRATION ===== */
+
+#game-page #result,
+#game-page .result {
+    transition: all 0.3s ease;
+}
+
+#game-page #result.correct,
+#game-page .result.correct {
+    color: #ffe47a;
+    text-shadow:
+        0 0 8px #ffd700,
+        0 0 18px #ffae00,
+        0 0 35px #ff8800;
+    animation: correctAnswerGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes correctAnswerGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 8px #ffd700, 0 0 15px #ffae00;
+    }
+    to {
+        transform: scale(1.08);
+        text-shadow: 0 0 15px #fff0a0, 0 0 30px #ffae00, 0 0 45px #ff7700;
+    }
+}
+
+/* Correct answer letter boxes */
+#game-page #letter-boxes input.correct {
+    border-color: #ffe47a;
+    box-shadow:
+        0 0 10px #ffd700,
+        0 0 20px rgba(255, 174, 0, 0.7);
+}
+
+/* Next level button glow */
+#game-page #next-level-btn {
+    box-shadow: 0 0 12px rgba(255, 190, 50, 0.5);
+    transition: all 0.3s ease;
+}
+
+#game-page #next-level-btn:hover {
+    box-shadow:
+        0 0 15px #ffd700,
+        0 0 30px #ff9900;
+    transform: scale(1.05);
+}
+
+/* ===== SMOOTH PAGE TRANSITIONS ===== */
+
+.page {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: pageEnter 0.4s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .page,
+    .page.active {
+        animation: none;
+        transition: none;
+        transform: none;
+    }
+}
