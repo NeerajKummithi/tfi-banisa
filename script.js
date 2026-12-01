@@ -1,3 +1,5 @@
+
+
 let currentPage = 0;
 const levelsPerPage = 12;
 
@@ -440,6 +442,14 @@ if (acceptedAnswers.includes(userAnswer)) {
         let stars = 3 - Math.max(0, hintsRevealed - 1);
 
         completeLevel(stars);
+        // Reveal all hints after correct answer
+// Reveal all three hints after correct answer
+// Reveal all three hint cards after correct answer
+for (let i = 1; i <= 3; i++) {
+    document.getElementById(`hint-card-${i}`)
+        .classList.add("visible");
+};
+
 
     } else {
 
@@ -651,4 +661,81 @@ async function startPlaying() {
         playButton.disabled = false;
         playButton.textContent = "LET'S PLAY 🚀";
     }
+}
+
+async function openProfile() {
+    try {
+        await loadMovies();
+
+        const completedCount = Object.values(progress)
+            .filter(item => item.completed).length;
+
+        const totalStars = Object.values(progress)
+            .filter(item => item.completed)
+            .reduce((sum, item) => sum + (item.stars || 0), 0);
+
+        const totalLevels = movies.length;
+
+        const percentage = totalLevels > 0
+            ? Math.round((completedCount / totalLevels) * 100)
+            : 0;
+
+        document.getElementById("completed-levels").textContent =
+            completedCount;
+
+        document.getElementById("total-stars").textContent =
+            totalStars;
+
+        document.getElementById("completion-percent").textContent =
+            percentage + "%";
+
+        document.getElementById("profile-progress-bar").style.width =
+            percentage + "%";
+
+        // Load saved player name
+        const savedName = localStorage.getItem("tfiPlayerName");
+
+        document.getElementById("player-name").textContent =
+            savedName || "Movie Fan";
+
+        // Show name or name editor
+        document.getElementById("name-display").style.display =
+            savedName ? "block" : "none";
+
+        document.getElementById("name-editor").style.display =
+            savedName ? "none" : "flex";
+
+        // Open profile page
+        showPage("profile-page");
+
+    } catch (error) {
+        alert("Could not load profile. Please try again.");
+        console.error(error);
+    }
+}
+
+
+function showNameEditor() {
+    document.getElementById("name-display").style.display = "none";
+    document.getElementById("name-editor").style.display = "flex";
+
+    const savedName = localStorage.getItem("tfiPlayerName") || "";
+    document.getElementById("player-name-input").value = savedName;
+}
+
+function savePlayerName() {
+    const input = document.getElementById("player-name-input");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Please enter a player name!");
+        return;
+    }
+
+    localStorage.setItem("tfiPlayerName", name);
+
+    document.getElementById("player-name").textContent = name;
+
+    document.getElementById("name-editor").style.display = "none";
+    document.getElementById("name-display").style.display = "block";
 }
