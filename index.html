@@ -23,8 +23,64 @@
                 PLAY NOW 
             </button>
 
+            
         </div>
+        <button class="profile-btn" onclick="openProfile()">
+    👤 MY PROFILE
+</button>
     </section>
+
+<!--PROFILE PAGE-->
+<section id="profile-page" class="page">
+    <div class="profile-container">
+        <h1>👤 MY PROFILE</h1>
+
+        <div class="profile-card">
+
+
+<div class="name-edit">
+    <div id="name-display">
+        <h2 id="player-name">Movie Fan</h2>
+        <button onclick="showNameEditor()">CHANGE NAME</button>
+    </div>
+
+    <div id="name-editor">
+        <input
+            type="text"
+            id="player-name-input"
+            placeholder="Enter your player name"
+            maxlength="20"
+        >
+        <button onclick="savePlayerName()">SAVE NAME</button>
+    </div>
+</div>
+           <p>TFI BANISA PLAYER</p>
+
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <h3 id="completed-levels">0</h3>
+                    <p>Levels Completed</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="total-stars">0</h3>
+                    <p>Total Stars</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="completion-percent">0%</h3>
+                    <p>Progress</p>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="profile-progress-bar"></div>
+            </div>
+        </div>
+
+        <button onclick="showHome()">BACK TO HOME</button>
+    </div>
+</section>
 
 
     <!-- LEVELS PAGE -->
@@ -201,7 +257,7 @@
 
     </div>
 </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 
 <script>
