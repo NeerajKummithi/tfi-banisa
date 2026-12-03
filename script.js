@@ -168,6 +168,7 @@ let currentLevel = 0;
 let hintsRevealed = 0;
 let answered = false;
 let gameFinished = false;
+let checkingAnswer=false;
 
 let progress = JSON.parse(
     localStorage.getItem("tfiProgress") || "{}"
@@ -318,6 +319,7 @@ function loadLevel() {
     hintsRevealed = 1;
     answered = false;
     gameFinished = false;
+    checkingAnswer = false;
 
     document.getElementById("game-level").textContent =
         `LEVEL ${currentLevel + 1}`;
@@ -448,9 +450,10 @@ function revealNextHint() {
 
 // CHECK ANSWER AUTOMATICALLY
 
-function checkCompletedWord() {
 
-    if (answered) return;
+async function checkCompletedWord() {
+
+    if (answered || checkingAnswer) return;
 
     const inputs = document.querySelectorAll(".letter-input");
 
@@ -461,45 +464,61 @@ function checkCompletedWord() {
 
     if (userAnswer.length !== inputs.length) return;
 
-    const acceptedAnswers = movies[currentLevel].acceptedAnswers.map(
-    answer => answer.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()
-);
+    checkingAnswer = true;
 
-if (acceptedAnswers.includes(userAnswer)) {
+    try {
+        await ensureSupabasePlayer();
 
-        // Star calculation
-        let stars = 3 - Math.max(0, hintsRevealed - 1);
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "validate-guess",
+                {
+                    body: {
+                        level: currentLevel + 1,
+                        guess: userAnswer
+                    }
+                }
+            );
 
-        completeLevel(stars);
-        // Reveal all hints after correct answer
-// Reveal all three hints after correct answer
-// Reveal all three hint cards after correct answer
-for (let i = 1; i <= 3; i++) {
-    document.getElementById(`hint-card-${i}`)
-        .classList.add("visible");
-};
+        if (error) throw error;
 
+        if (data?.correct) {
 
-    } else {
+            // Server currently awards 1 star per level
+            completeLevel(1);
+
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`hint-card-${i}`)
+                    .classList.add("visible");
+            }
+
+        } else {
+
+            document.getElementById("feedback").textContent =
+                "❌ Incorrect! Try again.";
+
+            document.getElementById("feedback").style.color =
+                "#ff6868";
+
+            inputs.forEach(input => {
+                input.classList.add("wrong");
+            });
+        }
+
+    } catch (error) {
+        console.error("Answer validation error:", error);
 
         document.getElementById("feedback").textContent =
-            "❌ Incorrect! Try again.";
+            "Unable to check your answer. Please try again.";
 
         document.getElementById("feedback").style.color =
             "#ff6868";
 
-        inputs.forEach(input => {
-            input.classList.add("wrong");
-        });
-
-        // Remove wrong styling after correction
-        inputs.forEach(input => {
-            input.addEventListener("input", () => {
-                input.classList.remove("wrong");
-            });
-        });
+    } finally {
+        checkingAnswer = false;
     }
 }
+
 
 
 // COMPLETE LEVEL
