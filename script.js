@@ -725,18 +725,8 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
-
 function openHowToPlay() {
-
-    const hasSeenInstructions =
-        localStorage.getItem("tfiHowToPlaySeen") === "true";
-
-    if (hasSeenInstructions) {
-        startPlaying();
-        return;
-    }
-
-    document.getElementById("how-to-play").style.display = "flex";
+    startPlaying();
 }
 
 
@@ -924,14 +914,33 @@ async function savePlayerName() {
         }
     }
 }
+
 async function openLeaderboard() {
+
     showPage("leaderboard-page");
 
-    const leaderboardList = document.getElementById("leaderboard-list");
+    const leaderboardList =
+        document.getElementById("leaderboard-list");
+
+    const podium =
+        document.getElementById("leaderboard-podium");
 
     leaderboardList.innerHTML = "Loading leaderboard...";
+    podium.innerHTML = "";
+
+    // Safely display usernames from Supabase
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
 
     try {
+
         const { data, error } = await supabaseClient
             .from("players")
             .select("username, total_stars, levels_completed")
@@ -942,25 +951,122 @@ async function openLeaderboard() {
         if (error) throw error;
 
         if (!data || data.length === 0) {
-            leaderboardList.innerHTML = "No players yet. Be the first!";
+            podium.innerHTML = "";
+            leaderboardList.innerHTML =
+                "No players yet. Be the first!";
             return;
         }
 
-        leaderboardList.innerHTML = data.map((player, index) => `
-            <div class="leaderboard-row">
-                <span class="rank">#${index + 1}</span>
-                <span class="username">${player.username}</span>
-                <span class="stars">⭐ ${player.total_stars}</span>
-                <span class="completed">${player.levels_completed} Levels</span>
-            </div>
-        `).join("");
+        // First, second and third place
+        const medals = ["🥇", "🥈", "🥉"];
+        const positions = ["first", "second", "third"];
+
+        // Display order: second, first, third
+        const podiumOrder = [1, 0, 2];
+
+        podium.innerHTML = podiumOrder
+            .filter(index => data[index])
+            .map(index => {
+
+                const player = data[index];
+                const rank = index + 1;
+
+                const username = escapeHTML(
+                    player.username || "Player"
+                );
+
+                const initial = escapeHTML(
+                    (player.username || "P").charAt(0).toUpperCase()
+                );
+
+                const stars = Number(player.total_stars) || 0;
+
+                return `
+                    <div class="podium-player ${positions[index]}">
+
+                        <div class="podium-medal">
+                            ${medals[index]}
+                        </div>
+
+                        <div class="podium-avatar">
+                            ${initial}
+                        </div>
+
+                        <div class="podium-username">
+                            ${username}
+                        </div>
+
+                        <div class="podium-score">
+                            ⭐ ${stars} Stars
+                        </div>
+
+                        <div class="podium-platform">
+                            ${rank}
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+
+        // Display the remaining players below the podium
+        const remainingPlayers = data.slice(3);
+
+        if (remainingPlayers.length === 0) {
+            leaderboardList.innerHTML = `
+                <p style="color:#C084FC; margin-top:15px;">
+                    You're seeing all the players!
+                </p>
+            `;
+            return;
+        }
+
+        leaderboardList.innerHTML = remainingPlayers
+            .map((player, index) => {
+
+                const username = escapeHTML(
+                    player.username || "Player"
+                );
+
+                const stars = Number(player.total_stars) || 0;
+                const completed = Number(player.levels_completed) || 0;
+
+                return `
+                    <div class="leaderboard-row">
+
+                        <span class="rank">
+                            #${index + 4}
+                        </span>
+
+                        <span class="username">
+                            ${username}
+                        </span>
+
+                        <span class="stars">
+                            ⭐ ${stars}
+                        </span>
+
+                        <span class="completed">
+                            ${completed} Levels
+                        </span>
+
+                    </div>
+                `;
+
+            }).join("");
 
     } catch (error) {
+
         console.error("Leaderboard error:", error);
+
+        podium.innerHTML = "";
+
         leaderboardList.innerHTML =
             "Unable to load leaderboard. Please try again.";
+
     }
 }
+
 
 
 async function registerFirstPlayer() {

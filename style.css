@@ -2304,3 +2304,211 @@ body {
 #home-page .home-content {
     margin: 220px auto 0 !important;
 }
+/* ===== LEADERBOARD MAIN CONTAINER ===== */
+
+.leaderboard-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.leaderboard-container h1 {
+    color: #C084FC;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+}
+
+/* Main leaderboard box */
+
+.leaderboard-card {
+    background: rgba(20, 11, 32, 0.9);
+    border: 2px solid #8B5CF6;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+}
+
+/* Player rows */
+
+#leaderboard-page #leaderboard-list {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Back button */
+
+.leaderboard-container > button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: linear-gradient(135deg, #6D28D9, #C084FC);
+    color: #171018;
+    border-radius: 8px;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .leaderboard-container {
+        width: 100%;
+        margin: 35px auto;
+    }
+
+    .leaderboard-container h1 {
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+
+    .leaderboard-card {
+        padding: 18px 10px;
+    }
+}
+
+
+/* ===== TOP 3 LEADERBOARD PODIUM ===== */
+
+.leaderboard-podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    margin: 10px auto 35px;
+    max-width: 650px;
+}
+
+.podium-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.podium-medal {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.podium-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #6D28D9, #C084FC);
+    border: 2px solid #C084FC;
+    margin-bottom: 9px;
+}
+
+.podium-username {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+}
+
+.podium-score {
+    color: #D8B4FE;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.podium-platform {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 900;
+    border-radius: 12px 12px 0 0;
+    color: #24152D;
+}
+
+.podium-player.first .podium-platform {
+    height: 120px;
+    background: linear-gradient(180deg, #FFD966, #C58B16);
+    box-shadow: 0 0 22px rgba(255, 205, 70, 0.3);
+}
+
+.podium-player.second .podium-platform {
+    height: 85px;
+    background: linear-gradient(180deg, #E5E7EB, #9299A8);
+}
+
+.podium-player.third .podium-platform {
+    height: 65px;
+    background: linear-gradient(180deg, #D99A68, #99552F);
+}
+
+.podium-player.first .podium-avatar {
+    border-color: #FFD966;
+    box-shadow: 0 0 15px rgba(255, 205, 70, 0.4);
+}
+
+.podium-player.second .podium-avatar {
+    border-color: #D1D5DB;
+}
+
+.podium-player.third .podium-avatar {
+    border-color: #CD8B5A;
+}
+
+/* Remaining player rows */
+
+#leaderboard-page #leaderboard-list {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 500px) {
+    .leaderboard-podium {
+        gap: 7px;
+        margin-bottom: 25px;
+    }
+
+    .podium-medal {
+        font-size: 27px;
+    }
+
+    .podium-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .podium-username {
+        font-size: 12px;
+    }
+
+    .podium-score {
+        font-size: 11px;
+    }
+
+    .podium-player.first .podium-platform {
+        height: 95px;
+    }
+
+    .podium-player.second .podium-platform {
+        height: 70px;
+    }
+
+    .podium-player.third .podium-platform {
+        height: 52px;
+    }
+}
