@@ -172,7 +172,7 @@ let checkingAnswer=false;
 
 // ===== TFI BANISA DATA RESET =====
 
-const RESET_VERSION = "2";
+const RESET_VERSION = "3";
 
 if (localStorage.getItem("tfiDataVersion") !== RESET_VERSION) {
 
