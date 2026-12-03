@@ -727,7 +727,9 @@ function closeHowToPlay() {
     document.getElementById("how-to-play").style.display = "none";
 }
 
+
 async function startPlaying() {
+
     const popup = document.getElementById("how-to-play");
     const playButton = document.querySelector(".lets-play-btn");
 
@@ -735,25 +737,59 @@ async function startPlaying() {
     playButton.textContent = "LOADING...";
 
     try {
+
         await loadMovies();
+
+        // Get or create anonymous Supabase account
+        const playerId = await ensureSupabasePlayer();
+
+        // Check whether this player already has a username
+        const { data: existingPlayer, error } =
+            await supabaseClient
+                .from("players")
+                .select("id, username")
+                .eq("id", playerId)
+                .maybeSingle();
+
+        if (error) throw error;
+
+        // First-time player
+        if (!existingPlayer) {
+
+            popup.style.display = "none";
+
+            document.getElementById("username-setup-popup")
+                .style.display = "flex";
+
+            return;
+        }
+
+        // Returning player
+        localStorage.setItem(
+            "tfiPlayerName",
+            existingPlayer.username
+        );
 
         currentPage = 0;
         renderLevels();
 
-        localStorage.setItem("tfiHowToPlaySeen", "true");
-        
         popup.style.display = "none";
         showPage("levels-page");
 
     } catch (error) {
-        console.error(error);
-        alert("Could not load movies. Please try again.");
+
+        console.error("Start playing error:", error);
+
+        alert("Unable to start the game. Please try again.");
+
     } finally {
 
         playButton.disabled = false;
         playButton.textContent = "LET'S PLAY 🚀";
+
     }
 }
+
 
 async function openProfile() {
     try {
@@ -905,5 +941,69 @@ async function openLeaderboard() {
         console.error("Leaderboard error:", error);
         leaderboardList.innerHTML =
             "Unable to load leaderboard. Please try again.";
+    }
+}
+
+
+async function registerFirstPlayer() {
+
+    const input = document.getElementById("setup-player-name");
+    const feedback = document.getElementById("setup-name-feedback");
+    const button = document.getElementById("setup-name-btn");
+
+    const name = input.value.trim();
+
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) {
+        feedback.textContent =
+            "Username must be 3–16 characters. Use letters, numbers or underscores.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
+
+    try {
+
+        const playerId = await ensureSupabasePlayer();
+
+        const { error } = await supabaseClient
+            .from("players")
+            .insert({
+                id: playerId,
+                username: name
+            });
+
+        if (error) throw error;
+
+        localStorage.setItem("tfiPlayerName", name);
+
+        document.getElementById("username-setup-popup").style.display = "none";
+
+        document.getElementById("player-name").textContent = name;
+
+        document.getElementById("name-display").style.display = "block";
+        document.getElementById("name-editor").style.display = "none";
+
+        currentPage = 0;
+        renderLevels();
+        showPage("levels-page");
+
+    } catch (error) {
+
+        console.error("Player registration error:", error);
+
+        if (error.code === "23505") {
+            feedback.textContent =
+                "Username already taken. Please choose another.";
+        } else {
+            feedback.textContent =
+                "Unable to create your account. Please try again.";
+        }
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "START PLAYING 🚀";
+
     }
 }

@@ -245,6 +245,40 @@
     </section>
 
 
+<!-- FIRST-TIME USERNAME SETUP -->
+<div id="username-setup-popup" class="popup-overlay">
+
+    <div class="popup-box username-setup-box">
+
+        <div class="popup-icon">👤</div>
+
+        <h2>WELCOME TO TFI BANISA!</h2>
+
+        <p class="popup-subtitle">
+            Choose a username to start playing and join the global leaderboard.
+        </p>
+
+        <input
+            type="text"
+            id="setup-player-name"
+            placeholder="Enter your username"
+            maxlength="16"
+            autocomplete="username"
+        >
+
+        <p id="setup-name-feedback"></p>
+
+        <button
+            class="lets-play-btn"
+            id="setup-name-btn"
+            onclick="registerFirstPlayer()"
+        >
+            START PLAYING 🚀
+        </button>
+
+    </div>
+</div>
+
     <footer>
         Made for Telugu Cinema Lovers ❤️
     </footer>

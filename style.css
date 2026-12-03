@@ -1861,3 +1861,38 @@ body {
         letter-spacing: 0.3px;
     }
 }
+
+/* FIRST-TIME USERNAME POPUP */
+
+.username-setup-box {
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+}
+
+#setup-player-name {
+    width: 100%;
+    padding: 14px;
+    margin: 18px 0 8px;
+    border: 1px solid #777;
+    border-radius: 10px;
+    background: #17172a;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#setup-player-name:focus {
+    border-color: #ffbd39;
+}
+
+#setup-name-feedback {
+    min-height: 20px;
+    font-size: 13px;
+    color: #ff6868;
+}
+
+#setup-name-btn {
+    width: 100%;
+}
