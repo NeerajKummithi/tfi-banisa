@@ -818,3 +818,40 @@ async function savePlayerName() {
         }
     }
 }
+async function openLeaderboard() {
+    showPage("leaderboard-page");
+
+    const leaderboardList = document.getElementById("leaderboard-list");
+
+    leaderboardList.innerHTML = "Loading leaderboard...";
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("players")
+            .select("username, total_stars, levels_completed")
+            .order("total_stars", { ascending: false })
+            .order("levels_completed", { ascending: false })
+            .limit(100);
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            leaderboardList.innerHTML = "No players yet. Be the first!";
+            return;
+        }
+
+        leaderboardList.innerHTML = data.map((player, index) => `
+            <div class="leaderboard-row">
+                <span class="rank">#${index + 1}</span>
+                <span class="username">${player.username}</span>
+                <span class="stars">⭐ ${player.total_stars}</span>
+                <span class="completed">${player.levels_completed} Levels</span>
+            </div>
+        `).join("");
+
+    } catch (error) {
+        console.error("Leaderboard error:", error);
+        leaderboardList.innerHTML =
+            "Unable to load leaderboard. Please try again.";
+    }
+}
