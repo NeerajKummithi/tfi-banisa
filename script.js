@@ -711,7 +711,9 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+
 function openHowToPlay() {
+
     const hasSeenInstructions =
         localStorage.getItem("tfiHowToPlaySeen") === "true";
 
@@ -722,6 +724,7 @@ function openHowToPlay() {
 
     document.getElementById("how-to-play").style.display = "flex";
 }
+
 
 function closeHowToPlay() {
     document.getElementById("how-to-play").style.display = "none";
@@ -769,6 +772,7 @@ async function startPlaying() {
             "tfiPlayerName",
             existingPlayer.username
         );
+        localStorage.setItem("tfiHowToPlaySeen", "true");
 
         currentPage = 0;
         renderLevels();
@@ -976,6 +980,7 @@ async function registerFirstPlayer() {
         if (error) throw error;
 
         localStorage.setItem("tfiPlayerName", name);
+        localStorage.setItem("tfiHowToPlaySeen", "true");
 
         document.getElementById("username-setup-popup").style.display = "none";
 
