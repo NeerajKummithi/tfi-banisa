@@ -1,4 +1,33 @@
+let currentPlayerId = null;
 
+async function ensureSupabasePlayer() {
+    const { data: { session }, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (session?.user) {
+        currentPlayerId = session.user.id;
+        return currentPlayerId;
+    }
+
+    const { data, error } =
+        await supabaseClient.auth.signInAnonymously();
+
+    if (error) throw error;
+
+    currentPlayerId = data.user.id;
+    return currentPlayerId;
+}
+// SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://eujtcgtthzmzinymlcwo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AHoF23smy0jD90KYRB_YLA_1jY2bCZa";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
 
 let currentPage = 0;
 const levelsPerPage = 12;
@@ -734,19 +763,58 @@ function showNameEditor() {
     document.getElementById("player-name-input").value = savedName;
 }
 
-function savePlayerName() {
-    const input = document.getElementById("player-name-input");
-    const name = input.value.trim();
+async function savePlayerName() {
+    const name = document.getElementById("player-name-input").value.trim();
 
-    if (!name) {
-        alert("Please enter a player name!");
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) {
+        alert("Username must be 3–16 characters and contain only letters, numbers, or underscores.");
         return;
     }
 
-    localStorage.setItem("tfiPlayerName", name);
+    try {
+        const playerId = await ensureSupabasePlayer();
 
-    document.getElementById("player-name").textContent = name;
+        const { data: existingPlayer, error: fetchError } =
+            await supabaseClient
+                .from("players")
+                .select("id")
+                .eq("id", playerId)
+                .maybeSingle();
 
-    document.getElementById("name-editor").style.display = "none";
-    document.getElementById("name-display").style.display = "block";
+        if (fetchError) throw fetchError;
+
+        let result;
+
+        if (existingPlayer) {
+            result = await supabaseClient
+                .from("players")
+                .update({ username: name })
+                .eq("id", playerId);
+        } else {
+            result = await supabaseClient
+                .from("players")
+                .insert({
+                    id: playerId,
+                    username: name
+                });
+        }
+
+        if (result.error) throw result.error;
+
+        localStorage.setItem("tfiPlayerName", name);
+
+        document.getElementById("player-name").textContent = name;
+        document.getElementById("name-editor").style.display = "none";
+
+        alert("Username saved successfully!");
+
+    } catch (error) {
+        console.error("Username save error:", error);
+
+        if (error.code === "23505") {
+            alert("This username is already taken. Please choose another.");
+        } else {
+            alert("Could not save username. Check your internet connection and try again.");
+        }
+    }
 }
