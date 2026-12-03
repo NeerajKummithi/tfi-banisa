@@ -480,7 +480,18 @@ async function checkCompletedWord() {
                 }
             );
 
-        if (error) throw error;
+        if (error) {
+    console.error("Function HTTP status:", error.context?.status);
+
+    if (error.context) {
+        console.error(
+            "Function response:",
+            await error.context.clone().text()
+        );
+    }
+
+    throw error;
+}
 
         if (data?.correct) {
 
