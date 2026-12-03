@@ -2209,3 +2209,68 @@ body {
         margin: 10px auto !important;
     }
 }
+
+
+/* ===== FIX HOMEPAGE HEADER OVERLAPPING ===== */
+
+/* Desktop and laptop */
+@media (min-width: 601px) {
+
+    #home-page {
+        padding-top: 1px;
+    }
+
+    #home-page header {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+
+        width: 100%;
+        margin: 25px 0 0;
+        padding: 0;
+        text-align: left;
+    }
+
+    #home-page header h1 {
+        font-size: clamp(48px, 6vw, 82px) !important;
+        line-height: 1.1;
+        margin: 0;
+        letter-spacing: 2px;
+        white-space: nowrap;
+    }
+
+    #home-page .home-header-buttons {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        margin: 18px 0 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #home-page .home-header-buttons button {
+        position: static;
+        margin: 0;
+    }
+
+    #home-page .home-content {
+        margin-top: clamp(250px, 35vh, 380px);
+    }
+}
+
+/* Keep existing mobile layout */
+@media (max-width: 600px) {
+    #home-page header {
+        position: absolute;
+    }
+
+    #home-page .home-header-buttons {
+        position: relative;
+    }
+}
