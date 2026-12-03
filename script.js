@@ -915,6 +915,7 @@ async function savePlayerName() {
     }
 }
 
+
 async function openLeaderboard() {
 
     showPage("leaderboard-page");
@@ -928,7 +929,6 @@ async function openLeaderboard() {
     leaderboardList.innerHTML = "Loading leaderboard...";
     podium.innerHTML = "";
 
-    // Safely display usernames from Supabase
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, char => ({
             "&": "&amp;",
@@ -957,11 +957,12 @@ async function openLeaderboard() {
             return;
         }
 
-        // First, second and third place
+        // TOP 3 PODIUM
+
         const medals = ["🥇", "🥈", "🥉"];
         const positions = ["first", "second", "third"];
 
-        // Display order: second, first, third
+        // Second, first, third
         const podiumOrder = [1, 0, 2];
 
         podium.innerHTML = podiumOrder
@@ -969,14 +970,14 @@ async function openLeaderboard() {
             .map(index => {
 
                 const player = data[index];
-                const rank = index + 1;
 
                 const username = escapeHTML(
                     player.username || "Player"
                 );
 
                 const initial = escapeHTML(
-                    (player.username || "P").charAt(0).toUpperCase()
+                    (player.username || "P")
+                        .charAt(0).toUpperCase()
                 );
 
                 const stars = Number(player.total_stars) || 0;
@@ -1001,7 +1002,7 @@ async function openLeaderboard() {
                         </div>
 
                         <div class="podium-platform">
-                            ${rank}
+                            ${index + 1}
                         </div>
 
                     </div>
@@ -1009,19 +1010,10 @@ async function openLeaderboard() {
 
             }).join("");
 
-        // Display the remaining players below the podium
-        const remainingPlayers = data.slice(3);
 
-        if (remainingPlayers.length === 0) {
-            leaderboardList.innerHTML = `
-                <p style="color:#C084FC; margin-top:15px;">
-                    You're seeing all the players!
-                </p>
-            `;
-            return;
-        }
+        // COMPLETE LEADERBOARD - ALL PLAYERS
 
-        leaderboardList.innerHTML = remainingPlayers
+        leaderboardList.innerHTML = data
             .map((player, index) => {
 
                 const username = escapeHTML(
@@ -1029,13 +1021,14 @@ async function openLeaderboard() {
                 );
 
                 const stars = Number(player.total_stars) || 0;
-                const completed = Number(player.levels_completed) || 0;
+                const completed =
+                    Number(player.levels_completed) || 0;
 
                 return `
                     <div class="leaderboard-row">
 
                         <span class="rank">
-                            #${index + 4}
+                            #${index + 1}
                         </span>
 
                         <span class="username">
@@ -1066,6 +1059,7 @@ async function openLeaderboard() {
 
     }
 }
+
 
 
 
