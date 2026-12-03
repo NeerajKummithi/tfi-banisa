@@ -2512,3 +2512,82 @@ body {
         height: 52px;
     }
 }
+/* COMPACT LEADERBOARD */
+.leaderboard-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.leaderboard-container h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.leaderboard-card {
+    padding: 20px 15px;
+    border-radius: 16px;
+}
+
+/* Reduce podium spacing */
+.leaderboard-podium {
+    max-width: 500px;
+    gap: 8px;
+    margin: 5px auto 22px;
+}
+
+.podium-medal {
+    font-size: 27px;
+}
+
+.podium-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+}
+
+.podium-player.first .podium-platform {
+    height: 85px;
+}
+
+.podium-player.second .podium-platform {
+    height: 65px;
+}
+
+.podium-player.third .podium-platform {
+    height: 50px;
+}
+
+/* Make player rows smaller */
+#leaderboard-page .leaderboard-row {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 13px;
+}
+
+#leaderboard-page .leaderboard-container > button {
+    margin-top: 18px;
+    padding: 10px 20px;
+}
+
+@media (max-width: 500px) {
+    .leaderboard-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .leaderboard-card {
+        padding: 14px 9px;
+    }
+
+    .leaderboard-container h1 {
+        font-size: 21px;
+    }
+
+    .podium-username {
+        font-size: 11px;
+    }
+
+    .podium-score {
+        font-size: 10px;
+    }
+}
