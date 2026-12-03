@@ -2188,4 +2188,13 @@ body {
         padding: 14px;
         font-size: 14px;
     }
+}/* Mobile Main Heading */
+@media (max-width: 600px) {
+    .main-heading {
+        text-align: center;
+        width: 100%;
+        font-size: 50px;
+        margin: 0 auto 20px;
+        line-height: 1.2;
+    }
 }
