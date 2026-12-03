@@ -170,6 +170,20 @@ let answered = false;
 let gameFinished = false;
 let checkingAnswer=false;
 
+// ===== TFI BANISA DATA RESET =====
+
+const RESET_VERSION = "2";
+
+if (localStorage.getItem("tfiDataVersion") !== RESET_VERSION) {
+
+    localStorage.removeItem("tfiProgress");
+    localStorage.removeItem("tfiPlayerName");
+    localStorage.removeItem("tfiHowToPlaySeen");
+
+    localStorage.setItem("tfiDataVersion", RESET_VERSION);
+}
+
+// Load fresh progress
 let progress = JSON.parse(
     localStorage.getItem("tfiProgress") || "{}"
 );
