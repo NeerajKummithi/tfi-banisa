@@ -518,16 +518,29 @@ completeLevel(earnedStars);
             });
         }
 
-    } catch (error) {
-        console.error("Answer validation error:", error);
+    
+} catch (error) {
+    console.error("Answer validation error:", error);
 
-        document.getElementById("feedback").textContent =
-            "Unable to check your answer. Please try again.";
+    let errorMessage = error?.message || String(error);
 
-        document.getElementById("feedback").style.color =
-            "#ff6868";
+    if (error?.context) {
+        try {
+            const responseText = await error.context.clone().text();
+            console.error("Server response:", responseText);
+            errorMessage += " | " + responseText;
+        } catch (e) {
+            console.error("Could not read server response:", e);
+        }
+    }
 
-    } finally {
+    document.getElementById("feedback").textContent =
+        "DEBUG: " + errorMessage.slice(0, 180);
+
+    document.getElementById("feedback").style.color =
+        "#ff6868";
+}
+ finally {
         checkingAnswer = false;
     }
 }
