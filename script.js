@@ -475,7 +475,8 @@ async function checkCompletedWord() {
                 {
                     body: {
                         level: currentLevel + 1,
-                        guess: userAnswer
+                        guess: userAnswer,
+                        hintsUsed: hintsRevealed
                     }
                 }
             );
@@ -496,7 +497,8 @@ async function checkCompletedWord() {
         if (data?.correct) {
 
             // Server currently awards 1 star per level
-            completeLevel(1);
+            const earnedStars = 4 - hintsRevealed;
+completeLevel(earnedStars);
 
             for (let i = 1; i <= 3; i++) {
                 document.getElementById(`hint-card-${i}`)
