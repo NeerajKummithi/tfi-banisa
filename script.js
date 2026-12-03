@@ -449,7 +449,7 @@ function revealNextHint() {
 
 
 // CHECK ANSWER AUTOMATICALLY
-
+console.log("Hints revealed:", hintsRevealed);
 
 async function checkCompletedWord() {
 
