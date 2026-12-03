@@ -1795,3 +1795,69 @@ body {
         font-size: 12px;
     }
 }
+/* HOMEPAGE TOP-RIGHT BUTTONS */
+
+#home-page .home-header-buttons {
+    position: absolute;
+    top: 30px;
+    right: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 25;
+}
+
+/* Leaderboard button */
+#home-page .leaderboard-btn {
+    position: static;
+    margin: 0;
+    padding: 12px 20px;
+    min-height: 42px;
+
+    background: rgba(26, 22, 38, 0.88);
+    color: #E9D5FF;
+    border: 1px solid #A78BFA;
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.28);
+    transition: 0.3s ease;
+}
+
+#home-page .leaderboard-btn:hover {
+    background: #8B5CF6;
+    color: white;
+    box-shadow: 0 0 22px rgba(167, 139, 250, 0.65);
+}
+
+/* Profile button */
+#home-page .home-header-buttons .profile-btn {
+    position: static;
+    margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #home-page .home-header-buttons {
+        top: 18px;
+        right: 14px;
+        gap: 7px;
+    }
+
+    #home-page .leaderboard-btn {
+        padding: 9px 10px;
+        min-height: 36px;
+        font-size: 9px;
+        letter-spacing: 0.3px;
+    }
+
+    #home-page .home-header-buttons .profile-btn {
+        padding: 9px 10px;
+        min-height: 36px;
+        font-size: 9px;
+        letter-spacing: 0.3px;
+    }
+}
