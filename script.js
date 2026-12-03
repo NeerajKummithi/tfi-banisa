@@ -1012,3 +1012,21 @@ async function registerFirstPlayer() {
 
     }
 }
+
+function showInstructions() {
+
+    const popup = document.getElementById("how-to-play");
+
+    popup.style.display = "flex";
+
+    // Hide the Play button inside the instructions popup
+    document.querySelector(".lets-play-btn").style.display = "none";
+}
+
+function closeHowToPlay() {
+
+    document.getElementById("how-to-play").style.display = "none";
+
+    // Restore Play button for first-time visitors
+    document.querySelector(".lets-play-btn").style.display = "block";
+}

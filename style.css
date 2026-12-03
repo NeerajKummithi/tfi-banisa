@@ -1896,3 +1896,19 @@ body {
 #setup-name-btn {
     width: 100%;
 }
+
+.how-to-play-btn {
+    background: #292943;
+    color: white;
+    border: 1px solid #777;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.how-to-play-btn:hover {
+    background: #3b3b60;
+    border-color: #ffbd39;
+}
