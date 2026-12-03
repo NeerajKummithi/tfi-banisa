@@ -631,6 +631,14 @@ document.addEventListener("keydown", function(event) {
 });
 
 function openHowToPlay() {
+    const hasSeenInstructions =
+        localStorage.getItem("tfiHowToPlaySeen") === "true";
+
+    if (hasSeenInstructions) {
+        startPlaying();
+        return;
+    }
+
     document.getElementById("how-to-play").style.display = "flex";
 }
 
@@ -651,6 +659,8 @@ async function startPlaying() {
         currentPage = 0;
         renderLevels();
 
+        localStorage.setItem("tfiHowToPlaySeen", "true");
+        
         popup.style.display = "none";
         showPage("levels-page");
 
