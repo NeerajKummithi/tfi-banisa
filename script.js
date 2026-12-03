@@ -550,13 +550,15 @@ function completeLevel(stars) {
 
     const previousStars = progress[level]?.stars || 0;
 
-    // Keep the best star score
-    const bestStars = Math.max(previousStars, stars);
+// Keep the first score permanently
+const savedStars = progress[level]?.completed
+    ? previousStars
+    : stars;
 
-    progress[level] = {
-        completed: true,
-        stars: bestStars
-    };
+progress[level] = {
+    completed: true,
+    stars: savedStars
+};
 
     localStorage.setItem(
         "tfiProgress",
@@ -574,9 +576,9 @@ function completeLevel(stars) {
 
     document.getElementById("result-answer").textContent =
         movies[currentLevel].name;
-
-    document.getElementById("earned-stars").textContent =
-        "⭐".repeat(stars);
+        
+document.getElementById("earned-stars").textContent =
+    "⭐".repeat(savedStars);
 
     document.getElementById("result-section")
         .classList.add("show");
