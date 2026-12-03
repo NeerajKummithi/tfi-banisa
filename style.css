@@ -1912,3 +1912,280 @@ body {
     background: #3b3b60;
     border-color: #ffbd39;
 }
+/* ===== HOMEPAGE HEADER ALIGNMENT ===== */
+
+#home-page .home-header-buttons {
+    position: absolute;
+    top: 30px;
+    right: 34px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    z-index: 25;
+}
+
+/* Common style for all three buttons */
+#home-page .home-header-buttons .leaderboard-btn,
+#home-page .home-header-buttons .profile-btn,
+#home-page .home-header-buttons .how-to-play-btn {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px 18px;
+    min-height: 42px;
+
+    background: rgba(26, 22, 38, 0.88);
+    color: #E9D5FF;
+    border: 1px solid #A78BFA;
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.28);
+    transition: all 0.3s ease;
+}
+
+/* Same hover effect */
+#home-page .home-header-buttons .leaderboard-btn:hover,
+#home-page .home-header-buttons .profile-btn:hover,
+#home-page .home-header-buttons .how-to-play-btn:hover {
+    background: #8B5CF6;
+    color: white;
+    border-color: #C084FC;
+    box-shadow: 0 0 22px rgba(167, 139, 250, 0.65);
+    transform: translateY(-2px);
+}
+
+/* ===== MOBILE HEADER ===== */
+
+@media (max-width: 600px) {
+
+    #home-page header {
+        top: 18px;
+        left: 14px;
+    }
+
+    #home-page header h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        margin: 10px 0;
+    }
+
+    #home-page .home-header-buttons {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin: 85px auto 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #home-page .home-header-buttons .leaderboard-btn,
+    #home-page .home-header-buttons .profile-btn,
+    #home-page .home-header-buttons .how-to-play-btn {
+        padding: 10px 12px;
+        min-height: 36px;
+        font-size: 10px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+
+    #home-page .home-header-buttons {
+        gap: 6px;
+    }
+
+    #home-page .home-header-buttons .leaderboard-btn,
+    #home-page .home-header-buttons .profile-btn,
+    #home-page .home-header-buttons .how-to-play-btn {
+        padding: 9px 9px;
+        font-size: 9px;
+    }
+}
+
+/* Remove Let's Play button from How To Play popup */
+
+/* Hide Let's Play only in How To Play popup */
+#how-to-play .lets-play-btn {
+    display: none !important;
+}
+
+/* Keep username popup button visible */
+#username-setup-popup #setup-name-btn {
+    display: block !important;
+}
+
+/* =================================
+   USERNAME SETUP POPUP — NEW DESIGN
+================================= */
+
+#username-setup-popup {
+    background: rgba(5, 3, 12, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 18px;
+}
+
+#username-setup-popup .username-setup-box {
+    max-width: 440px;
+    width: 100%;
+    padding: 38px 30px 32px;
+    border: 1px solid rgba(167, 139, 250, 0.8);
+    border-radius: 24px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 55, 0.98),
+        rgba(13, 10, 23, 0.98)
+    );
+
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.35),
+        0 0 55px rgba(139, 92, 246, 0.2),
+        inset 0 0 25px rgba(139, 92, 246, 0.08);
+
+    animation: usernamePopupEnter 0.4s ease;
+}
+
+@keyframes usernamePopupEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#username-setup-popup .popup-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    border-radius: 50%;
+
+    box-shadow: 0 0 22px rgba(139, 92, 246, 0.3);
+}
+
+#username-setup-popup h2 {
+    color: #C4B5FD;
+    font-size: 25px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+#username-setup-popup .popup-subtitle {
+    color: #C4C0D0;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+#setup-player-name {
+    width: 100%;
+    padding: 16px;
+    margin: 5px 0 10px;
+
+    background: rgba(10, 8, 18, 0.9);
+    color: white;
+
+    border: 1px solid #6D4BA5;
+    border-radius: 12px;
+
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+#setup-player-name::placeholder {
+    color: #898197;
+}
+
+#setup-player-name:focus {
+    border-color: #C084FC;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+#setup-name-feedback {
+    min-height: 20px;
+    margin: 4px 0 12px;
+    font-size: 13px;
+    color: #FF7777;
+}
+
+#username-setup-popup #setup-name-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+
+    display: block !important;
+
+    background: linear-gradient(135deg, #7C3AED, #A78BFA);
+    color: white;
+
+    border: 1px solid #C4B5FD;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+#username-setup-popup #setup-name-btn:hover {
+    background: linear-gradient(135deg, #8B5CF6, #C084FC);
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.6);
+    transform: translateY(-3px);
+}
+
+/* Mobile popup */
+@media (max-width: 500px) {
+    #username-setup-popup .username-setup-box {
+        padding: 30px 20px 25px;
+        border-radius: 20px;
+    }
+
+    #username-setup-popup h2 {
+        font-size: 21px;
+    }
+
+    #username-setup-popup .popup-subtitle {
+        font-size: 13px;
+    }
+
+    #setup-player-name {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    #username-setup-popup #setup-name-btn {
+        padding: 14px;
+        font-size: 14px;
+    }
+}

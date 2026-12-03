@@ -1030,3 +1030,13 @@ function closeHowToPlay() {
     // Restore Play button for first-time visitors
     document.querySelector(".lets-play-btn").style.display = "block";
 }
+// Submit username when Enter key is pressed
+document.getElementById("setup-player-name")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            registerFirstPlayer();
+        }
+
+    });
