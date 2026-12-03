@@ -548,12 +548,17 @@ function completeLevel(stars) {
 
     const level = currentLevel + 1;
 
+    console.log("Previous saved score:", progress[level]?.stars);
+console.log("New earned score:", stars);
+
     const previousStars = progress[level]?.stars || 0;
 
 // Keep the first score permanently
 const savedStars = progress[level]?.completed
     ? previousStars
     : stars;
+
+console.log("Final saved score:", savedStars);
 
 progress[level] = {
     completed: true,
@@ -576,7 +581,7 @@ progress[level] = {
 
     document.getElementById("result-answer").textContent =
         movies[currentLevel].name;
-        
+
 document.getElementById("earned-stars").textContent =
     "⭐".repeat(savedStars);
 
