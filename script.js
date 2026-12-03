@@ -1,0 +1,752 @@
+
+
+let currentPage = 0;
+const levelsPerPage = 12;
+
+let moviesLoadPromise = null;
+let movies = [];
+let moviesLoaded = false;
+
+const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSG-_H6iKN8eGobFmB6lbofqLnBTLDgs6V7S3pyy-y35Fa6PDpgcNBF-E0pc72r7e67LnZLtQFdFPlY/pub?output=csv";
+
+// Convert CSV text into rows, handling commas and quoted text
+function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && insideQuotes && next === '"') {
+            value += '"';
+            i++;
+        } else if (char === '"') {
+            insideQuotes = !insideQuotes;
+        } else if (char === "," && !insideQuotes) {
+            row.push(value.trim());
+            value = "";
+        } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+            if (char === "\r" && next === "\n") i++;
+
+            row.push(value.trim());
+
+            if (row.some(cell => cell !== "")) {
+                rows.push(row);
+            }
+
+            row = [];
+            value = "";
+        } else {
+            value += char;
+        }
+    }
+
+    row.push(value.trim());
+
+    if (row.some(cell => cell !== "")) {
+        rows.push(row);
+    }
+
+    return rows;
+}
+
+// Fetch movies from Google Sheets
+
+async function loadMovies() {
+    if (moviesLoaded) return;
+
+    // Reuse an existing request instead of fetching again
+    if (moviesLoadPromise) {
+        return moviesLoadPromise;
+    }
+
+    moviesLoadPromise = (async () => {
+        const response = await fetch(csvUrl, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not load Google Sheets data.");
+        }
+
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
+
+        const headers = rows[0].map(header =>
+            header.replace(/^\uFEFF/, "").trim().toLowerCase()
+        );
+
+        const getColumn = name => headers.indexOf(name.toLowerCase());
+
+        const nameCol = getColumn("Movie Name");
+        const answersCol = getColumn("Accepted Answers");
+        const hint1Col = getColumn("Hint 1");
+        const hint2Col = getColumn("Hint 2");
+        const hint3Col = getColumn("Hint 3");
+
+        if ([nameCol, hint1Col, hint2Col, hint3Col].includes(-1)) {
+            throw new Error("Check your Google Sheet column headings.");
+        }
+
+        movies = rows.slice(1).map(row => {
+            const name = row[nameCol]?.trim();
+
+            return {
+                name,
+                acceptedAnswers: [
+                    name,
+                    ...(answersCol >= 0
+                        ? (row[answersCol] || "")
+                            .split("|")
+                            .map(answer => answer.trim())
+                            .filter(Boolean)
+                        : [])
+                ],
+                hints: [
+                    row[hint1Col] || "",
+                    row[hint2Col] || "",
+                    row[hint3Col] || ""
+                ]
+            };
+        }).filter(movie =>
+            movie.name && movie.hints.every(hint => hint.trim())
+        );
+
+        if (movies.length === 0) {
+            throw new Error("No valid movies found in your spreadsheet.");
+        }
+
+        moviesLoaded = true;
+    })();
+
+    try {
+        await moviesLoadPromise;
+    } catch (error) {
+        moviesLoadPromise = null;
+        throw error;
+    }
+}
+
+
+// Preload movies as soon as the website opens
+loadMovies().catch(error => {
+    console.warn("Movie preloading failed:", error);
+});
+let currentLevel = 0;
+let hintsRevealed = 0;
+let answered = false;
+let gameFinished = false;
+
+let progress = JSON.parse(
+    localStorage.getItem("tfiProgress") || "{}"
+);
+
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+
+function showHome() {
+    showPage("home-page");
+}
+
+async function showLevels() {
+    try {
+        await loadMovies();
+
+        // Keep the current page within the available pages
+        const totalPages = Math.ceil(movies.length / levelsPerPage);
+        currentPage = Math.min(currentPage, totalPages - 1);
+
+        renderLevels();
+        showPage("levels-page");
+
+    } catch (error) {
+        console.error("Movie loading error:", error);
+        alert("Unable to load movies. Please check your internet connection and Google Sheet.");
+    }
+}
+
+
+
+// LEVEL SELECTION
+
+
+function renderLevels() {
+    const grid = document.getElementById("levels-grid");
+    grid.innerHTML = "";
+
+    const start = currentPage * levelsPerPage;
+    const end = start + levelsPerPage;
+
+    const pageMovies = movies.slice(start, end);
+
+    pageMovies.forEach((movie, i) => {
+        const index = start + i;
+        const level = index + 1;
+        const data = progress[level];
+
+        const completed = data && data.completed;
+        const unlocked = index === 0 || progress[index]?.completed === true;
+
+        const card = document.createElement("div");
+        card.className = "level-card";
+
+        if (completed) card.classList.add("completed");
+        if (!unlocked) card.classList.add("locked");
+
+        card.innerHTML = `
+            <h3>${unlocked ? level : "🔒"}</h3>
+            <div class="stars">
+                ${completed ? "⭐".repeat(data.stars) : unlocked ? "☆☆☆" : "LOCKED"}
+            </div>
+            <small>${completed ? "COMPLETED" : unlocked ? "PLAY" : "LOCKED"}</small>
+        `;
+
+        if (unlocked) {
+            card.onclick = () => openLevel(index);
+        }
+
+        grid.appendChild(card);
+    });
+
+    const totalPages = Math.ceil(movies.length / levelsPerPage);
+
+const pageNumber = document.getElementById("page-number");
+const prevButton = document.getElementById("prev-page");
+const nextButton = document.getElementById("next-page");
+const levelProgress = document.getElementById("level-progress");
+
+if (pageNumber) {
+    pageNumber.textContent =
+        `Page ${currentPage + 1} of ${totalPages}`;
+}
+
+if (prevButton) {
+    prevButton.disabled = currentPage === 0;
+}
+
+if (nextButton) {
+    nextButton.disabled = currentPage >= totalPages - 1;
+}
+
+if (levelProgress) {
+    const completedCount = Object.values(progress)
+        .filter(item => item.completed).length;
+
+    levelProgress.textContent =
+        `${completedCount} / ${movies.length} COMPLETED`;
+}
+}
+
+function changePage(direction) {
+    const totalPages = Math.ceil(movies.length / levelsPerPage);
+
+    currentPage += direction;
+    currentPage = Math.max(0, Math.min(currentPage, totalPages - 1));
+
+    renderLevels();
+}
+
+
+
+
+// OPEN A LEVEL
+function openLevel(index) {
+
+    currentLevel = index;
+
+    showPage("game-page");
+
+    loadLevel();
+
+    // Automatically focus on the first letter
+    setTimeout(() => {
+        const firstInput = document.querySelector("#letter-boxes input");
+        if (firstInput) {
+            firstInput.focus();
+        }
+    }, 100);
+}
+
+
+// LOAD GAME
+
+function loadLevel() {
+
+    const movie = movies[currentLevel];
+
+    hintsRevealed = 1;
+    answered = false;
+    gameFinished = false;
+
+    document.getElementById("game-level").textContent =
+        `LEVEL ${currentLevel + 1}`;
+
+    document.getElementById("letter-count").textContent =
+        `${movie.name.replace(/\s/g, "").length} LETTERS`;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("result-section")
+        .classList.remove("show");
+
+    document.getElementById("next-level-btn")
+        .classList.remove("show");
+
+    // CREATE LETTER BOXES
+
+    const container = document.getElementById("letter-boxes");
+
+    container.innerHTML = "";
+
+    const letters = movie.name.replace(/\s/g, "");
+
+    for (let i = 0; i < letters.length; i++) {
+
+        const input = document.createElement("input");
+
+        input.type = "text";
+        input.maxLength = 1;
+        input.className = "letter-input";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+
+        // Move to next box automatically
+        input.addEventListener("input", () => {
+
+            input.value = input.value
+                .replace(/[^a-zA-Z]/g, "")
+                .slice(-1)
+                .toUpperCase();
+
+            if (input.value && input.nextElementSibling) {
+                input.nextElementSibling.focus();
+            }
+
+            checkCompletedWord();
+        });
+
+        // Backspace navigation
+        input.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Backspace" &&
+                !input.value &&
+                input.previousElementSibling
+            ) {
+                input.previousElementSibling.focus();
+            }
+
+            if (event.key === "Enter" && !gameFinished) {
+    event.preventDefault();
+    checkCompletedWord();
+}
+        });
+
+        container.appendChild(input);
+    }
+
+    // RESET HINTS
+
+// RESET HINTS
+
+hintsRevealed = 1;
+
+for (let i = 1; i <= 3; i++) {
+
+    document.getElementById(`hint-card-${i}`)
+        .classList.remove("visible");
+
+    document.getElementById(`hint${i}`).textContent =
+        movie.hints[i - 1];
+}
+
+// SHOW FIRST HINT AUTOMATICALLY
+
+document.getElementById("hint-card-1")
+    .classList.add("visible");
+
+
+    const hintButton = document.getElementById("hint-btn");
+
+    hintButton.disabled = false;
+    hintButton.textContent = "💡 HINT";
+
+    document.getElementById("reveal-btn").disabled = false;
+
+    // Focus first letter
+    container.querySelector("input").focus();
+}
+
+
+// REVEAL HINTS ONE BY ONE
+
+function revealNextHint() {
+
+    if (answered || hintsRevealed >= 3) return;
+
+    hintsRevealed++;
+
+    const card = document.getElementById(
+        `hint-card-${hintsRevealed}`
+    );
+
+    card.classList.remove("visible");
+
+    void card.offsetWidth;
+
+    card.classList.add("visible");
+
+    const button = document.getElementById("hint-btn");
+
+    if (hintsRevealed === 3) {
+        button.textContent = "ALL HINTS SHOWN";
+        button.disabled = true;
+    }
+}
+
+
+// CHECK ANSWER AUTOMATICALLY
+
+function checkCompletedWord() {
+
+    if (answered) return;
+
+    const inputs = document.querySelectorAll(".letter-input");
+
+    const userAnswer = Array.from(inputs)
+        .map(input => input.value)
+        .join("")
+        .toLowerCase();
+
+    if (userAnswer.length !== inputs.length) return;
+
+    const acceptedAnswers = movies[currentLevel].acceptedAnswers.map(
+    answer => answer.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()
+);
+
+if (acceptedAnswers.includes(userAnswer)) {
+
+        // Star calculation
+        let stars = 3 - Math.max(0, hintsRevealed - 1);
+
+        completeLevel(stars);
+        // Reveal all hints after correct answer
+// Reveal all three hints after correct answer
+// Reveal all three hint cards after correct answer
+for (let i = 1; i <= 3; i++) {
+    document.getElementById(`hint-card-${i}`)
+        .classList.add("visible");
+};
+
+
+    } else {
+
+        document.getElementById("feedback").textContent =
+            "❌ Incorrect! Try again.";
+
+        document.getElementById("feedback").style.color =
+            "#ff6868";
+
+        inputs.forEach(input => {
+            input.classList.add("wrong");
+        });
+
+        // Remove wrong styling after correction
+        inputs.forEach(input => {
+            input.addEventListener("input", () => {
+                input.classList.remove("wrong");
+            });
+        });
+    }
+}
+
+
+// COMPLETE LEVEL
+
+function completeLevel(stars) {
+
+    if (answered) return;
+    celebrate();
+    document.querySelectorAll(".letter-input").forEach(input => {
+    input.classList.add("correct");
+});
+    answered = true;
+    gameFinished = true;
+
+    const level = currentLevel + 1;
+
+    const previousStars = progress[level]?.stars || 0;
+
+    // Keep the best star score
+    const bestStars = Math.max(previousStars, stars);
+
+    progress[level] = {
+        completed: true,
+        stars: bestStars
+    };
+
+    localStorage.setItem(
+        "tfiProgress",
+        JSON.stringify(progress)
+    );
+
+    document.getElementById("feedback").textContent =
+        "🎉 CORRECT ANSWER!";
+
+    document.getElementById("feedback").style.color =
+        "#21d68b";
+
+    document.getElementById("result-title").textContent =
+        "LEVEL COMPLETED!";
+
+    document.getElementById("result-answer").textContent =
+        movies[currentLevel].name;
+
+    document.getElementById("earned-stars").textContent =
+        "⭐".repeat(stars);
+
+    document.getElementById("result-section")
+        .classList.add("show");
+
+    finishGameActions();
+    
+
+}
+
+
+// REVEAL ANSWER
+
+function revealAnswer() {
+
+    if (answered) return;
+
+    answered = true;
+    gameFinished = true;
+
+    document.getElementById("feedback").textContent =
+        "ANSWER REVEALED!";
+
+    document.getElementById("feedback").style.color =
+        "#ffbd39";
+
+    document.getElementById("result-title").textContent =
+        "THE MOVIE WAS";
+
+    document.getElementById("result-answer").textContent =
+        movies[currentLevel].name;
+
+    document.getElementById("earned-stars").textContent =
+        "No stars this time";
+
+    document.getElementById("result-section")
+        .classList.add("show");
+
+    // Allow moving forward without earning stars
+    finishGameActions();
+}
+
+
+// FINISH ROUND
+
+function finishGameActions() {
+
+    document.querySelectorAll(".letter-input").forEach(input => {
+        input.disabled = true;
+    });
+
+    document.getElementById("hint-btn").disabled = true;
+    document.getElementById("reveal-btn").disabled = true;
+
+    const nextButton = document.getElementById("next-level-btn");
+
+    nextButton.classList.add("show");
+
+    if (currentLevel === movies.length - 1) {
+        nextButton.textContent = "BACK TO LEVELS →";
+    } else {
+        nextButton.textContent = "NEXT LEVEL →";
+    }
+
+}
+
+
+// NEXT LEVEL
+
+function nextLevel() {
+
+    if (!gameFinished) return;
+
+    if (currentLevel < movies.length - 1) {
+        openLevel(currentLevel + 1);
+    } else {
+        showLevels();
+    }
+}
+
+
+// INITIAL PAGE
+
+showHome();
+
+function celebrate() {
+    const symbols = ["🎉", "🎊", "⭐", "✨", "🥳"];
+
+    for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("span");
+
+        piece.className = "confetti";
+        piece.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 3500);
+    }
+}
+
+
+document.addEventListener("keydown", function(event) {
+    if (
+        event.key === "Enter" &&
+        gameFinished &&
+        document.getElementById("game-page").classList.contains("active")
+    ) {
+        nextLevel();
+    }
+});
+
+function openHowToPlay() {
+    const hasSeenInstructions =
+        localStorage.getItem("tfiHowToPlaySeen") === "true";
+
+    if (hasSeenInstructions) {
+        startPlaying();
+        return;
+    }
+
+    document.getElementById("how-to-play").style.display = "flex";
+}
+
+function closeHowToPlay() {
+    document.getElementById("how-to-play").style.display = "none";
+}
+
+async function startPlaying() {
+    const popup = document.getElementById("how-to-play");
+    const playButton = document.querySelector(".lets-play-btn");
+
+    playButton.disabled = true;
+    playButton.textContent = "LOADING...";
+
+    try {
+        await loadMovies();
+
+        currentPage = 0;
+        renderLevels();
+
+        localStorage.setItem("tfiHowToPlaySeen", "true");
+        
+        popup.style.display = "none";
+        showPage("levels-page");
+
+    } catch (error) {
+        console.error(error);
+        alert("Could not load movies. Please try again.");
+    } finally {
+
+        playButton.disabled = false;
+        playButton.textContent = "LET'S PLAY 🚀";
+    }
+}
+
+async function openProfile() {
+    try {
+        await loadMovies();
+
+        const completedCount = Object.values(progress)
+            .filter(item => item.completed).length;
+
+        const totalStars = Object.values(progress)
+            .filter(item => item.completed)
+            .reduce((sum, item) => sum + (item.stars || 0), 0);
+
+        const totalLevels = movies.length;
+
+        const percentage = totalLevels > 0
+            ? Math.round((completedCount / totalLevels) * 100)
+            : 0;
+
+        document.getElementById("completed-levels").textContent =
+            completedCount;
+
+        document.getElementById("total-stars").textContent =
+            totalStars;
+
+        document.getElementById("completion-percent").textContent =
+            percentage + "%";
+
+        document.getElementById("profile-progress-bar").style.width =
+            percentage + "%";
+
+        // Load saved player name
+        const savedName = localStorage.getItem("tfiPlayerName");
+
+        document.getElementById("player-name").textContent =
+            savedName || "Movie Fan";
+
+        // Show name or name editor
+        document.getElementById("name-display").style.display =
+            savedName ? "block" : "none";
+
+        document.getElementById("name-editor").style.display =
+            savedName ? "none" : "flex";
+
+        // Open profile page
+        showPage("profile-page");
+
+    } catch (error) {
+        alert("Could not load profile. Please try again.");
+        console.error(error);
+    }
+}
+
+
+function showNameEditor() {
+    document.getElementById("name-display").style.display = "none";
+    document.getElementById("name-editor").style.display = "flex";
+
+    const savedName = localStorage.getItem("tfiPlayerName") || "";
+    document.getElementById("player-name-input").value = savedName;
+}
+
+function savePlayerName() {
+    const input = document.getElementById("player-name-input");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Please enter a player name!");
+        return;
+    }
+
+    localStorage.setItem("tfiPlayerName", name);
+
+    document.getElementById("player-name").textContent = name;
+
+    document.getElementById("name-editor").style.display = "none";
+    document.getElementById("name-display").style.display = "block";
+}
