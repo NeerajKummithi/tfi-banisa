@@ -1753,3 +1753,45 @@ body {
         font-size: 12px;
     }
 }
+/* Header action buttons */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Leaderboard button */
+.leaderboard-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: #25213b;
+    color: #c9a7ff;
+    border: 1px solid #7955b5;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.leaderboard-btn:hover {
+    background: #7955b5;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(121, 85, 181, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .header-actions {
+        gap: 8px;
+    }
+
+    .leaderboard-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
