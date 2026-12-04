@@ -2673,3 +2673,41 @@ body {
         font-size: 13px;
     }
 }
+.seo-content {
+    max-width: 900px;
+    margin: 60px auto 30px;
+    padding: 25px;
+    text-align: center;
+    color: #F4EBDD;
+    background: #17140F;
+    border: 1px solid #D6A84F;
+    border-radius: 12px;
+}
+
+.seo-content h2 {
+    color: #F2C96D;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.seo-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: #F4EBDD;
+}
+
+@media (max-width: 600px) {
+    .seo-content {
+        margin: 40px 15px 20px;
+        padding: 18px;
+    }
+
+    .seo-content h2 {
+        font-size: 20px;
+    }
+
+    .seo-content p {
+        font-size: 14px;
+    }
+}
