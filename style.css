@@ -2627,3 +2627,49 @@ body {
     background: rgba(214, 168, 79, 0.15);
     transform: rotate(90deg);
 }
+
+
+/* SEO CONTENT SECTION */
+
+.seo-content {
+    max-width: 850px;
+    margin: 70px auto 40px;
+    padding: 25px;
+    text-align: center;
+    color: #C9BFAE;
+    line-height: 1.8;
+}
+
+.seo-content h2,
+.seo-content h3 {
+    color: #E7B95E;
+    margin: 25px 0 12px;
+}
+
+.seo-content h2 {
+    font-size: 24px;
+}
+
+.seo-content h3 {
+    font-size: 19px;
+}
+
+.seo-content p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .seo-content {
+        padding: 18px;
+        margin-top: 45px;
+    }
+
+    .seo-content h2 {
+        font-size: 21px;
+    }
+
+    .seo-content p {
+        font-size: 13px;
+    }
+}
