@@ -1154,3 +1154,7 @@ document.getElementById("setup-player-name")
         }
 
     });
+    function closeUsernameSetupPopup() {
+    document.getElementById("username-setup-popup").style.display = "none";
+    showHome();
+}
