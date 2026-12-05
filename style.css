@@ -2918,3 +2918,26 @@ body {
         padding: 18px;
     }
 }
+@media (max-width: 600px) {
+    body {
+        background: none;
+        background-color: #12002b;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        aspect-ratio: 659 / 1163;
+        z-index: -1;
+        background:
+            linear-gradient(
+                rgba(10, 8, 15, 0.3) 0%,
+                rgba(10, 8, 15, 0.45) 80%,
+                #12002b 100%
+            ),
+            url("mobile-bg.png") center top / 100% 100% no-repeat;
+    }
+}
