@@ -2851,3 +2851,70 @@ body {
 .home-header-buttons .about-nav-link:active {
     transform: scale(0.97);
 }
+
+/* ===== ABOUT PAGE ===== */
+.about-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(12, 9, 17, 0.85);
+    backdrop-filter: blur(9px);
+    border: 1px solid rgba(214, 168, 79, 0.65);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(214, 168, 79, 0.2);
+    text-align: center;
+}
+
+.about-back {
+    display: block;
+    text-align: left;
+    margin-bottom: 25px;
+    color: #F2C96D;
+    text-decoration: none;
+}
+
+.about-container h1 {
+    color: #E7B95E;
+    font-size: clamp(28px, 7vw, 48px);
+    text-shadow: 0 0 15px #D6A84F;
+    margin-bottom: 15px;
+}
+
+.about-container h2 {
+    color: #D6A84F;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.about-container p {
+    color: #F4EBDD;
+    line-height: 1.7;
+}
+
+.about-container section {
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(41, 41, 64, 0.8);
+    border-left: 4px solid #D6A84F;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.about-play-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 40px;
+    background: #D6A84F;
+    color: #151520;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(214, 168, 79, 0.6);
+}
+
+@media (max-width: 500px) {
+    .about-container {
+        margin: 10px auto;
+        padding: 18px;
+    }
+}
