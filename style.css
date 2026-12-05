@@ -2941,3 +2941,18 @@ body {
             url("mobile-bg.png") center top / 100% 100% no-repeat;
     }
 }
+a.about-nav-link {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+a.about-nav-link:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
